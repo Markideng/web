@@ -1,868 +1,255 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-l="pt">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="robots" content="noindex, nofollow">
-    <title>Kleber Silveira - Engenheiro de Projetos e Processos Industriais</title>
-    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
-	<link rel="icon" type="image/png" href="https://markideng.github.io/web/MIELogoBR%20K2.png">
-    <!-- Nova fonte Google Fonts para as imagens de fundo -->
-    <link href="https://fonts.googleapis.com/css2?family=Ballet&display=swap" rel="stylesheet">
-    <style>
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #f8f8f8; /* Fundo cinza claro */
-            color: #333;
-            padding-top: 64px; /* Espaço para o menu fixo */
-            overflow-x: hidden; /* Previne scroll horizontal causado por margens negativas */
-        }
-        .header-bg {
-            background-color: #1a202c; /* Fundo mais escuro para o cabeçalho */
-            color: #fff;
-        }
-        .section-heading {
-            color: #1a202c; /* Texto mais escuro para os títulos de seção */
-            border-bottom: 2px solid #a0aec0; /* Borda cinza claro */
-            padding-bottom: 0.5rem;
-            margin-bottom: 1.5rem;
-        }
-        .project-card {
-            background-color: rgba(255, 255, 255, 0.9); /* Fundo semi-transparente para cards de projeto */
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-            transition: transform 0.2s ease-in-out;
-            color: #333; /* Força cor de texto escura dentro do card */
-        }
-        .project-card:hover {
-            transform: translateY(-5px);
-        }
-        
-        /* Estilos para o menu de navegação */
-        .navbar {
-            background-color: #1a202c; /* Fundo do menu */
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            z-index: 1000;
-            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-        }
+<meta charset="utf-8">
+<title>Kleber da Silveira</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a1a1e);--ink:light-dark(#12211f,#e9f1f1);--soft:light-dark(#4b5b5c,#a9bcbe);--pet:#0d4650;--key:light-dark(#0d4650,#8fd3dd);--line:light-dark(#d5dcdc,#26434a);--acc:#ff6b2c;--steel:light-dark(#eef1f0,#10272d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Barlow,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+:root[data-l=pt] [lang=en],:root[data-l=en] [lang=pt]{display:none}
+.in{width:min(1160px,100% - 40px);margin-inline:auto}
+section{padding-block:clamp(44px,6vw,84px)}
+h1,h2,h3,p,ul{margin:0}ul{padding:0;list-style:none}
+h1,h2{text-wrap:balance}
+h1{font-size:clamp(38px,6vw,64px);line-height:1;font-weight:700;letter-spacing:-.02em}
+h2{font-size:clamp(28px,3.6vw,40px);line-height:1.08;font-weight:700;letter-spacing:-.01em;max-width:22ch}
+h3{font-size:20px;line-height:1.25;font-weight:600}
+a{color:inherit;text-underline-offset:4px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.lead{color:var(--soft);max-width:62ch;margin-top:14px}
 
-        /* Wrapper hexagonal para cada botão do menu */
-        .nav-hex-wrapper {
-            position: relative;
-            display: inline-flex;
-            justify-content: center;
-            align-items: center;
-            width: 44px;
-            height: 44px;
-            margin-left: 0.75rem;
-        }
+header{background:var(--pet);color:#fff;overflow:hidden}
+.top{display:flex;flex-wrap:wrap;gap:4px 22px;align-items:center;padding-block:12px}
+.top a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-weight:500}
+.top a:hover{text-decoration:underline}
+.lang{margin-left:auto;display:flex}
+.lang button{font:600 16px Barlow,Arial,sans-serif;color:#fff;background:none;border:1px solid #5d8a92;min-width:52px;height:44px;cursor:pointer}
+.lang button:first-child{border-radius:6px 0 0 6px}.lang button:last-child{border-radius:0 6px 6px 0;border-left:0}
+.lang button[aria-pressed=true]{background:#fff;color:var(--pet)}
+.hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:24px;align-items:end}
+.hero>div{padding-block:clamp(20px,4vw,52px) clamp(28px,4vw,56px)}
+.role{font-size:clamp(20px,2.4vw,26px);line-height:1.25;font-weight:500;margin-top:14px}
+.hero .txt{margin-top:18px;max-width:54ch;color:#dbe9ea}
+.act{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.act a{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:6px;font-weight:600;text-decoration:none;border:1px solid #7fa4aa}
+.act a:first-child{background:var(--acc);border-color:var(--acc);color:#1b0a02}
+.hero img{display:block;width:min(100%,400px);margin-inline:auto;margin-bottom:calc(clamp(150px,19vw,250px)*-.3)}
+.plant{display:block;width:100%;height:clamp(150px,19vw,250px);position:relative}
 
-        /* Wrapper hexagonal para cada botão do menu */
-        .nav-hex-wrapper {
-            position: relative;
-            display: inline-flex;
-            justify-content: center;
-            align-items: center;
-            width: 44px;
-            height: 44px;
-            margin-left: 0.75rem;
-            --hex: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
-        }
+.res{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:clamp(28px,5vw,72px);margin-top:36px;align-items:center}
+.big{font-size:clamp(76px,11vw,132px);line-height:.9;font-weight:700;color:var(--key);letter-spacing:-.04em}
+.big+p{margin-top:12px;max-width:30ch}
+.big~p+p{margin-top:12px;color:var(--soft);max-width:38ch}
+.row{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;align-items:center;border-top:1px solid var(--line);min-height:56px;line-height:1.25}
+.row small{display:block;font-size:14px;color:var(--soft)}
+.dots{position:relative;height:40px;margin-inline:8px}
+.dots i{position:absolute;top:13px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--key);opacity:.62}
+.dots b{position:absolute;top:4px;bottom:4px;width:4px;margin-left:-2px;background:var(--acc)}
+.axis .dots{height:24px;font-size:14px;color:var(--soft)}
+.axis span{position:absolute;transform:translateX(-50%)}
+.axis.row{min-height:34px}
+.key{font-size:15px;color:var(--soft);margin-top:4px}
+.key i{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--key);opacity:.62;margin-right:5px}
+.key b{display:inline-block;width:4px;height:15px;background:var(--acc);margin:0 6px 0 14px;vertical-align:-2px}
 
-        /* Camada de borda branca (hexágono maior) */
-        .nav-hex-wrapper::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background-color: #fff;
-            clip-path: var(--hex);
-            transition: background-color 0.22s ease, transform 0.22s ease;
-            z-index: 0;
-        }
+.steel{background:var(--steel)}
+.cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px clamp(24px,4vw,52px);margin-top:36px}
+.cases li{border-top:3px solid var(--key);padding-top:14px}
+.cases strong{display:block;font-size:clamp(34px,3.4vw,44px);line-height:1;font-weight:700;color:var(--key);margin-bottom:12px}
+.cases p{margin-top:6px}
 
-        /* Camada interior (recuo de 2.5px cria efeito de borda) */
-        .nav-hex-wrapper::after {
-            content: '';
-            position: absolute;
-            inset: 2.5px;
-            background-color: #1a202c; /* cor do navbar — "transparente" visualmente */
-            clip-path: var(--hex);
-            transition: background-color 0.22s ease, transform 0.22s ease;
-            z-index: 0;
-        }
+.jobs{margin-top:30px}
+.jobs>li{display:grid;grid-template-columns:190px minmax(0,1fr);gap:4px 32px;padding-block:24px;border-top:1px solid var(--line)}
+.when{color:var(--soft);font-weight:500}
+.jobs h3+p{color:var(--soft)}
+.jobs ul{margin-top:8px;list-style:disc;padding-left:20px}
+.jobs ul li{padding-left:3px;max-width:66ch}
 
-        /* Hover: interior branco → ícone sobre fundo branco */
-        .nav-hex-wrapper:hover::before { transform: scale(1.08); }
-        .nav-hex-wrapper:hover::after  { background-color: #fff; transform: scale(1.08); }
+.covid{background:var(--pet);color:#fff}
+.covid .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(26px,4vw,60px);align-items:center}
+.covid img{display:block;width:100%;height:auto;border-radius:6px}
+.covid p{margin-top:14px;color:#dbe9ea;max-width:56ch}
 
-        /* Ativo: tudo azul */
-        .nav-hex-wrapper.active::before { background-color: #4299e1; box-shadow: 0 0 14px rgba(66,153,225,0.6); }
-        .nav-hex-wrapper.active::after  { background-color: #4299e1; }
-
-        .nav-link {
-            color: #cbd5e0;
-            position: relative;
-            z-index: 1;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            width: 100%;
-            height: 100%;
-        }
-
-        .nav-link img {
-            position: relative;
-            z-index: 1;
-            transition: filter 0.22s ease;
-            /* Ícones brancos por padrão */
-            filter: brightness(0) invert(1);
-        }
-
-        /* Hover: fundo branco → ícone preto para contrastar */
-        .nav-hex-wrapper:hover .nav-link img {
-            filter: brightness(0);
-        }
-
-        /* Ativo (azul): ícone branco */
-        .nav-hex-wrapper.active .nav-link img {
-            filter: brightness(0) invert(1);
-        }
-
-        .nav-hex-wrapper.active .nav-link {
-            font-weight: 600;
-        }
-
-        /* Tooltip */
-        .nav-link .tooltip-text {
-            position: absolute;
-            bottom: -2.2rem;
-            left: 50%;
-            transform: translateX(-50%);
-            background-color: #4a5568;
-            color: #fff;
-            padding: 0.25rem 0.5rem;
-            border-radius: 0.25rem;
-            font-size: 0.75rem;
-            white-space: nowrap;
-            opacity: 0;
-            visibility: hidden;
-            transition: opacity 0.2s ease-in-out, visibility 0.2s ease-in-out;
-            z-index: 1001;
-            pointer-events: none;
-        }
-        .nav-hex-wrapper:hover .tooltip-text {
-            opacity: 1;
-            visibility: visible;
-        }
-
-        /* Estilos para as seções com imagens de fundo */
-        .section-with-bg {
-            background-size: cover;
-            background-position: center;
-            background-attachment: fixed; /* Para efeito parallax */
-            color: #fff; /* Cor do texto padrão para seções com BG */
-            position: relative;
-        }
-        .section-with-bg .overlay {
-            background-color: rgba(0, 0, 0, 0.6); /* Overlay escuro para legibilidade do texto, um pouco mais opaco */
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 1;
-        }
-        .section-with-bg .content {
-            position: relative;
-            z-index: 2;
-        }
-        .section-with-bg .section-heading {
-            color: #fff; /* Títulos brancos sobre o fundo escuro */
-            border-color: #cbd5e0; /* Borda clara */
-        }
-        
-        /* Imagens de fundo para cada seção — Unsplash (uso gratuito) */
-
-        /* Sobre: grade hexagonal metálica — remete a engenharia e estrutura */
-        #sobre {
-            background-image: url('https://images.unsplash.com/photo-1518770660439-4636190af475?w=1920&q=80');
-        }
-        /* Projetos: placa de circuito eletrônico iluminada — tecnologia e inovação */
-        #projetos {
-            background-image: url('https://images.unsplash.com/photo-1562408590-e32931084e23?w=1920&q=80');
-        }
-        /* Experiência: interior industrial limpo com maquinário moderno */
-        #experiencia {
-            background-image: url('https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=1920&q=80');
-        }
-        /* Educação: biblioteca moderna, arquitetura clean e futurista */
-        #educacao {
-            background-image: url('https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=1920&q=80');
-        }
-        /* Habilidades: abstrato de linhas de luz / fibra óptica — velocidade e conhecimento */
-        #habilidades {
-            background-image: url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1920&q=80');
-        }
-        /* Cursos: mesa de trabalho minimalista com tecnologia — aprendizado e foco */
-        #cursos {
-            background-image: url('https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=1920&q=80');
-        }
-        /* Contato: cidade futurista à noite — conexão e comunicação */
-        #contato {
-            background-image: url('https://images.unsplash.com/photo-1519501025264-65ba15a82390?w=1920&q=80');
-        }
-
-        /* Imagem sextavada na seção Sobre */
-        .hexagon-container {
-            flex-shrink: 0; /* Impede que a imagem encolha */
-        }
-        .hexagon-image {
-            width: 100px; /* Aproximadamente 10mm */
-            height: 100px; /* Proporção 1:1 para garantir sextavado equilátero */
-            clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
-            transition: transform 0.3s ease-in-out;
-            object-fit: cover;
-        }
-        .hexagon-image:hover {
-            transform: scale(3); /* Aumenta o tamanho em 3x para simular 30mm */
-        }
-
-        /* Estilos do Carrossel Principal */
-        .carousel-container {
-            position: relative;
-            width: 100%;
-            margin: 0 auto;
-            overflow: hidden;
-            border-radius: 0.5rem;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-        }
-        .carousel-image { display: none; width: 100%; border-radius: 0.5rem; }
-        .carousel-image.active { display: block; }
-        .carousel-button { position: absolute; top: 50%; transform: translateY(-50%); background-color: rgba(0, 0, 0, 0.5); color: white; border: none; padding: 0.5rem 1rem; cursor: pointer; z-index: 10; border-radius: 0.25rem; }
-        .carousel-button.prev { left: 10px; }
-        .carousel-button.next { right: 10px; }
-        .carousel-dots { text-align: center; margin-top: 1rem; }
-        .dot { height: 10px; width: 10px; background-color: #bbb; border-radius: 50%; display: inline-block; margin: 0 5px; cursor: pointer; }
-        .dot.active { background-color: #717171; }
-
-        /* Estilos dos Carrosséis de Logos */
-        .logo-carousel-container {
-            overflow: hidden;
-            position: relative;
-            background-color: rgba(255, 255, 255, 0.9);
-            border-radius: 0.5rem;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-            padding: 1rem;
-            transition: box-shadow 0.3s ease-in-out;
-        }
-        .logo-carousel-container:hover {
-            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
-        }
-        .logo-carousel-container:hover .logos-track {
-            animation-play-state: paused;
-        }
-        
-        /* Carrossel Vertical */
-        .logo-carousel-vertical .logos-track {
-            display: flex;
-            flex-direction: column;
-            animation: slideUp 20s linear infinite;
-        }
-        .logo-carousel-vertical .logo-item {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 80px;
-            margin-bottom: 1rem;
-        }
-        @keyframes slideUp {
-            from { transform: translateY(0); }
-            to { transform: translateY(-50%); }
-        }
-
-        /* Carrossel Horizontal */
-        .logo-carousel-horizontal { height: 120px; display: flex; align-items: center;}
-        .logo-carousel-horizontal .logos-track {
-            display: flex;
-            animation: slideRight 40s linear infinite;
-        }
-        .logo-carousel-horizontal .logo-item {
-            flex-shrink: 0;
-            width: 150px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            margin-right: 1rem;
-        }
-        @keyframes slideRight {
-            from { transform: translateX(0); }
-            to { transform: translateX(-50%); }
-        }
-
-        .logo-carousel-container img {
-            max-height: 60px;
-            max-width: 120px;
-            width: auto;
-            height: auto;
-            opacity: 1;
-            transition: transform 0.3s ease-in-out;
-        }
-        
-        .logo-carousel-container .logo-item:hover img {
-            transform: scale(1.2);
-        }
-        
-        .logo-carousel-container .logo-item:hover {
-            position: relative;
-            z-index: 10;
-        }
-
-        /* Estilos do Modal de Habilidades */
-        .skill-modal-backdrop { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.7); display: flex; justify-content: center; align-items: center; z-index: 2000; opacity: 0; visibility: hidden; transition: opacity 0.3s ease-in-out, visibility 0.3s ease-in-out; }
-        .skill-modal-backdrop.show { opacity: 1; visibility: visible; }
-        .skill-modal-content { background-color: #fff; padding: 2rem; border-radius: 0.5rem; box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3); max-width: 500px; width: 90%; position: relative; color: #333; }
-        .skill-modal-close { position: absolute; top: 10px; right: 10px; background: none; border: none; font-size: 1.5rem; cursor: pointer; color: #666; }
-        .skill-modal-loading { display: flex; justify-content: center; align-items: center; min-height: 100px; }
-        .spinner { border: 4px solid rgba(0, 0, 0, 0.1); border-top: 4px solid #4299e1; border-radius: 50%; width: 30px; height: 30px; animation: spin 1s linear infinite; }
-        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
-    </style>
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px clamp(28px,5vw,72px)}
+dl{margin:24px 0 0}dt{font-weight:600;border-top:1px solid var(--line);padding-top:12px}dd{margin:2px 0 14px;color:var(--soft)}
+.contact{background:var(--acc);color:#1b0a02}
+.contact .in{display:flex;flex-wrap:wrap;gap:24px 60px;align-items:end;justify-content:space-between}
+.contact p{font-size:clamp(19px,2.4vw,24px);font-weight:600;line-height:1.7;overflow-wrap:anywhere}
+footer{padding-block:22px;font-size:15px;color:var(--soft)}
+@media(max-width:820px){.res,.covid .in{grid-template-columns:minmax(0,1fr)}.cases{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){
+.hero{grid-template-columns:minmax(0,1fr);gap:0}.hero>div{padding-bottom:12px}.hero img{width:min(68%,270px)}
+.top nav{order:3;width:100%}.top nav{display:flex;justify-content:space-between;gap:8px}.top a{font-size:16px}
+.cases,.two{grid-template-columns:minmax(0,1fr)}.jobs>li{grid-template-columns:minmax(0,1fr)}
+.row{grid-template-columns:108px minmax(0,1fr);gap:8px;font-size:16px}}
+nav{display:flex;flex-wrap:wrap;gap:4px 22px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{.top,.plant,.act{display:none}}
+</style>
 </head>
-<body class="antialiased">
-    <!-- Menu de Navegação -->
-    <nav class="navbar">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between h-16 items-center">
-                <a href="#" id="home-logo-link">
-                    <img src="https://markideng.github.io/web/MIELogoBR%20K2.png" alt="Logo Kleber Silveira" class="h-12 w-auto">
-                </a>
-                <div class="flex items-center">
-                    <div class="nav-hex-wrapper" data-section="sobre">
-                        <a href="#sobre" class="nav-link group"><img src="https://markideng.github.io/web/Id%20Delegado.png" alt="Ícone Sobre Mim" class="h-5 w-5 sm:h-6 sm:w-6"><span class="tooltip-text">Sobre Mim</span></a>
-                    </div>
-                    <div class="nav-hex-wrapper" data-section="projetos">
-                        <a href="#projetos" class="nav-link group"><img src="https://markideng.github.io/web/SiteMie%20Processos.png" alt="Ícone Projetos" class="h-5 w-5 sm:h-6 sm:w-6"><span class="tooltip-text">Projetos</span></a>
-                    </div>
-                    <div class="nav-hex-wrapper" data-section="experiencia">
-                        <a href="#experiencia" class="nav-link group"><img src="https://markideng.github.io/web/SiteMie%20Experiencia.png" alt="Ícone Experiência" class="h-5 w-5 sm:h-6 sm:w-6"><span class="tooltip-text">Experiência</span></a>
-                    </div>
-                    <div class="nav-hex-wrapper" data-section="educacao">
-                        <a href="#educacao" class="nav-link group"><img src="https://markideng.github.io/web/SiteMieEstudos.png" alt="Ícone Educação" class="h-5 w-5 sm:h-6 sm:w-6"><span class="tooltip-text">Educação</span></a>
-                    </div>
-                    <div class="nav-hex-wrapper" data-section="habilidades">
-                        <a href="#habilidades" class="nav-link group"><img src="https://markideng.github.io/web/SiteMieConhecimentos.png" alt="Ícone Habilidades" class="h-5 w-5 sm:h-6 sm:w-6"><span class="tooltip-text">Habilidades</span></a>
-                    </div>
-                    <div class="nav-hex-wrapper" data-section="cursos">
-                        <a href="#cursos" class="nav-link group"><img src="https://markideng.github.io/web/SiteMie%20Projetos.png" alt="Ícone Cursos" class="h-5 w-5 sm:h-6 sm:w-6"><span class="tooltip-text">Cursos</span></a>
-                    </div>
-                    <div class="nav-hex-wrapper" data-section="contato">
-                        <a href="#contato" class="nav-link group"><img src="https://markideng.github.io/web/SiteMieContato.png" alt="Ícone Contato" class="h-5 w-5 sm:h-6 sm:w-6"><span class="tooltip-text">Contato</span></a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </nav>
+<body>
+<header>
+<div class="in top">
+<nav aria-label="Seções / Sections">
+<a href="#results"><span lang="pt">Resultados</span><span lang="en">Results</span></a>
+<a href="#experience"><span lang="pt">Experiência</span><span lang="en">Experience</span></a>
+<a href="#education"><span lang="pt">Formação</span><span lang="en">Education</span></a>
+<a href="#contact"><span lang="pt">Contato</span><span lang="en">Contact</span></a>
+</nav>
+<div class="lang" role="group" aria-label="Idioma / Language"><button id="b-pt" aria-label="Português">PT</button><button id="b-en" aria-label="English">EN</button></div>
+</div>
+<div class="in hero">
+<div>
+<h1>Kleber da Silveira</h1>
+<p class="role"><span lang="pt">Engenheiro de Processos e Manufatura Sênior</span><span lang="en">Senior Process &amp; Manufacturing Engineer</span></p>
+<p class="txt"><span lang="pt">Lidero projetos industriais e implanto linhas de produção e novas áreas produtivas. Tenho formação em Engenharia de Produção, Desenho Industrial e Mecânica, e experiência em eletrodomésticos, compressores, autopeças, equipamentos odontológicos e consultoria Lean.</span><span lang="en">I lead industrial projects and implement production lines and new manufacturing areas. My background combines production engineering, industrial design and mechanics, with experience in home appliances, compressors, automotive parts, dental equipment and Lean consulting.</span></p>
+<div class="act"><a href="mailto:kleber@markideng.com"><span lang="pt">Enviar e-mail</span><span lang="en">Send an email</span></a><a href="https://www.linkedin.com/in/markideng/">LinkedIn</a></div>
+</div>
+<img src="img/retrato.webp" alt="Kleber da Silveira" width="620">
+</div>
+<svg class="plant" viewBox="0 0 1400 250" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Linha de montagem de refrigeradores / Refrigerator assembly line">
+<defs>
+<linearGradient id="g" x2="1" y2="0"><stop stop-color="#fff"/><stop offset="1" stop-color="#d3dfdf"/></linearGradient>
+<linearGradient id="s" x2="0" y2="1"><stop stop-color="#b9c8c9"/><stop offset="1" stop-color="#7f9699"/></linearGradient>
+<g id="frame"><path d="M0 0h84v150H0z" fill="#08333b"/><path d="M0 0h84v150H0zM8 8v134h68V8z" fill="url(#s)" fill-rule="evenodd"/><path d="M8 52h68v6H8zM8 98h68v5H8z" fill="#9fb3b5"/></g>
+<g id="fr"><path d="M84 0l16 7v143H84z" fill="#9db0b2"/><rect width="84" height="150" rx="5" fill="url(#g)"/><path d="M0 50h84v3H0z" fill="#8ea3a5"/><rect x="8" y="18" width="5" height="24" rx="2" fill="#6d8689"/><rect x="8" y="64" width="5" height="44" rx="2" fill="#6d8689"/></g>
+<g id="arm"><path d="M-34 0h68l-10-26h-48z" fill="#07282e"/><path d="M-13-24L-30-112l24-6L15-24z" fill="#ff6b2c"/><path d="M4-24L-14-116l8-2L15-24z" fill="#c94711"/><path d="M-24-126L72-158l8 20-92 34z" fill="#ff6b2c"/><path d="M-12-104l92-34-3-8-92 33z" fill="#c94711"/><circle cx="-17" cy="-114" r="17" fill="#07282e"/><circle cx="-17" cy="-114" r="7" fill="#b9c8c9"/><circle cx="75" cy="-148" r="12" fill="#07282e"/><path d="M69-140h12v26h-12zM60-114h30v7H60z" fill="#b9c8c9"/></g>
+</defs>
+<path d="M0 60h1400v190H0z" fill="#0f535e"/><path d="M0 60h1400v8H0z" fill="#1b6875"/>
+<g fill="#0d4650"><path d="M90 86h150v60H90zM400 86h150v60H400zM710 86h150v60H710zM1020 86h150v60h-150zM1290 86h110v60h-110z"/></g>
+<use href="#frame" x="60" y="52"/><use href="#frame" x="330" y="52"/>
+<g transform="translate(600 52)"><use href="#frame"/><path d="M0 53h84v97H0z" fill="url(#g)"/><rect x="8" y="64" width="5" height="44" rx="2" fill="#6d8689"/></g>
+<use href="#fr" x="870" y="52"/><use href="#fr" x="1090" y="52"/><use href="#fr" x="1290" y="52"/>
+<use href="#arm" x="520" y="204"/><use href="#arm" x="230" y="204"/>
+<path d="M0 202h1400v18H0z" fill="url(#s)"/><path d="M0 202h1400v4H0z" fill="#e3ebeb"/><path d="M0 220h1400v30H0z" fill="#07282e"/>
+<g id="r" fill="#4d676b"></g>
+</svg>
+</header>
+<main>
+<section id="results"><div class="in">
+<h2><span lang="pt">Ganho mediano de 31%, medido ou estimado, em 14 projetos Lean</span><span lang="en">A median gain of 31%, measured or estimated, in 14 Lean projects</span></h2>
+<p class="lead"><span lang="pt">Como consultor do SENAI, concluí 36 projetos em mais de 30 empresas. O gráfico mostra os ganhos de eficiência, medidos ou estimados, em dois programas com escopo comparável: 14 projetos Lean e 4 projetos Rota 2030, de 600 horas cada.</span><span lang="en">As a consultant for SENAI, Brazil's national industrial training service, I delivered 36 projects for more than 30 companies. The chart shows measured or estimated efficiency gains in two programs of comparable scope: 14 Lean projects and 4 automotive projects of 600 hours each (Rota 2030, a federal program).</span></p>
+<div class="res">
+<div><div class="big">31%</div><p><span lang="pt">de ganho mediano de eficiência</span><span lang="en">median efficiency gain</span></p><p><span lang="pt">O menor ganho foi 21% e o maior, 106%. Nos projetos Rota 2030, ficou entre 18% e 37%.</span><span lang="en">Gains ranged from 21% to 106%. In the Rota 2030 projects they were between 18% and 37%.</span></p></div>
+<div><div id="chart"></div><p class="key"><i></i><span lang="pt">um projeto</span><span lang="en">one project</span><b></b><span lang="pt">mediana dos 14 projetos Lean</span><span lang="en">median of the 14 Lean projects</span></p></div>
+</div></div></section>
 
-    <!-- Seção do Cabeçalho -->
-    <header class="header-bg py-16 px-4 rounded-b-lg">
-        <div class="max-w-4xl mx-auto text-center">
-            <h1 class="text-5xl font-bold mb-4">Kleber Silveira</h1>
-            <p class="text-xl mb-6">Engenheiro de Projetos e Processos | Inovação e Melhoria Contínua</p>
-        </div>
-    </header>
+<section class="steel" id="cases"><div class="in">
+<h2><span lang="pt">Exemplos de projetos</span><span lang="en">Project examples</span></h2>
+<p class="lead"><span lang="pt">Os ganhos de eficiência abaixo são medidos ou estimados.</span><span lang="en">The efficiency gains below are measured or estimated.</span></p>
+<ul class="cases" id="cs"></ul>
+</div></section>
 
-    <!-- Seção Sobre Mim -->
-    <section id="sobre" class="py-16 px-4 section-with-bg">
-        <div class="overlay"></div>
-        <div class="max-w-4xl mx-auto content">
-            <h2 class="text-3xl font-semibold section-heading">Sobre Mim</h2>
-            <div class="flex flex-col md:flex-row items-center gap-8">
-                <div class="text-lg leading-relaxed">
-                    <p class="mb-4">
-                        Atuo como Engenheiro com paixão por projetos de produto e processo, sempre buscando a geração de valor, inovação e a melhoria contínua. Minha experiência abrange desde o Desenho Industrial até a Engenharia de Produção, com foco em gestão e otimização.
-                    </p>
-                    <p>
-                        Minha trajetória profissional é marcada pela liderança de projetos, implantação de culturas de melhoria como Lean, validação técnica de novos produtos e processos, e otimização de custos e indicadores de desempenho. Sou um profissional proativo, com forte habilidade em trabalho em equipe e resolução de problemas.
-                    </p>
-                </div>
-                <div class="hexagon-container">
-                    <img src="https://markideng.github.io/web/KNFTSideDK2mini.jpg" alt="Kleber Silveira" class="hexagon-image">
-                </div>
-            </div>
-        </div>
-    </section>
+<section id="experience"><div class="in">
+<h2><span lang="pt">Experiência</span><span lang="en">Experience</span></h2>
+<ul class="jobs" id="jb"></ul>
+</div></section>
 
-    <!-- Seção de Projetos em Destaque -->
-    <section id="projetos" class="py-16 px-4 section-with-bg">
-        <div class="overlay"></div>
-        <div class="max-w-7xl mx-auto content px-4">
-            <h2 class="text-3xl font-semibold section-heading">Projetos de Destaque</h2>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
-                <!-- Card de Texto do Projeto -->
-                <div class="project-card p-6 rounded-lg">
-                    <h3 class="text-xl font-bold mb-2">Manutenção de Respiradores Hospitalares COVID-19</h3>
-                    <p class="text-gray-700 mb-4">
-                        Recuperação voluntária e gratuita de mais de 50 equipamentos para hospitais de Santa Catarina, em cooperação com grandes empresas como BMW, GM, Whirlpool, Nidec e outras.
-                    </p>
-                    <p class="text-gray-600 text-sm"><strong>Meu Papel:</strong> Liderança e execução da manutenção, coordenação com parceiros.</p>
-                    <p class="text-gray-600 text-sm"><strong>Resultados:</strong> +50 equipamentos recuperados, impacto direto na capacidade de atendimento hospitalar durante a pandemia.</p>
-                </div>
+<section class="covid"><div class="in">
+<div><h2><span lang="pt">Mais de 50 respiradores devolvidos a hospitais na pandemia</span><span lang="en">More than 50 ventilators returned to hospitals during COVID-19</span></h2>
+<p><span lang="pt">Liderei e executei a manutenção e coordenei os parceiros, em trabalho voluntário e gratuito para hospitais de Santa Catarina. Participaram empresas como BMW, GM, Whirlpool e Nidec.</span><span lang="en">I led and carried out the repairs and coordinated the partners, as volunteer work at no cost to hospitals in Santa Catarina. Companies taking part included BMW, GM, Whirlpool and Nidec.</span></p>
+<p><span lang="pt">O projeto recebeu moção estadual e municipal.</span><span lang="en">The project received formal commendations at state and city level.</span></p></div>
+<img src="img/respiradores.jpg" width="1400" height="820" alt="Equipe do projeto de manutenção de respiradores / Ventilator repair project team">
+</div></section>
 
-                <!-- Card do Carrossel de Imagens -->
-                <div class="carousel-container">
-                    <img class="carousel-image active" src="https://markideng.github.io/web/Corona1.jpg" alt="Imagem de Respirador Médico 1"><img class="carousel-image" src="https://markideng.github.io/web/Corona2.png" alt="Imagem de Respirador Médico 2"><img class="carousel-image" src="https://markideng.github.io/web/Corona3.jpg" alt="Imagem de Respirador Médico 3"><img class="carousel-image" src="https://markideng.github.io/web/Corona4.jpg" alt="Imagem de Respirador Médico 4"><img class="carousel-image" src="https://markideng.github.io/web/Corona5.jpg" alt="Imagem de Respirador Médico 5"><img class="carousel-image" src="https://markideng.github.io/web/Corona6.jpg" alt="Imagem de Respirador Médico 6"><img class="carousel-image" src="https://markideng.github.io/web/Corona7.jpeg" alt="Imagem de Respirador Médico 7"><img class="carousel-image" src="https://markideng.github.io/web/Corona8.jpg" alt="Imagem de Respirador Médico 8">
-                    <button class="carousel-button prev">&#10094;</button><button class="carousel-button next">&#10095;</button>
-                    <div class="carousel-dots"><span class="dot active" data-index="0"></span><span class="dot" data-index="1"></span><span class="dot" data-index="2"></span><span class="dot" data-index="3"></span><span class="dot" data-index="4"></span><span class="dot" data-index="5"></span><span class="dot" data-index="6"></span><span class="dot" data-index="7"></span></div>
-                </div>
-            </div>
+<section id="education"><div class="in two">
+<div><h2><span lang="pt">Formação</span><span lang="en">Education</span></h2><dl id="ed"></dl></div>
+<div><h2><span lang="pt">Competências</span><span lang="en">Skills</span></h2><dl id="sk"></dl></div>
+</div></section>
 
+<section class="contact" id="contact"><div class="in">
+<h2><span lang="pt">Contato</span><span lang="en">Contact</span></h2>
+<p><a href="mailto:kleber@markideng.com">kleber@markideng.com</a><br><a href="https://www.linkedin.com/in/markideng/">linkedin.com/in/markideng</a><br>Joinville, SC, <span lang="pt">Brasil</span><span lang="en">Brazil</span></p>
+</div></section>
+</main>
+<footer><div class="in">© 2026 Kleber da Silveira</div></footer>
+<script>
+{
+const $=i=>document.getElementById(i), root=document.documentElement;
+const t=(p,e)=>`<span lang="pt">${p}</span><span lang="en">${e}</span>`;
 
-            <!-- Vídeos lado a lado (responsivo) -->
-            <div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
-                <!-- Vídeo 1 — Google Drive -->
-                <div>
-                    <div style="position:relative; padding-bottom:56.25%; height:0; overflow:hidden; border-radius:0.5rem; box-shadow:0 8px 24px rgba(0,0,0,0.5);">
-                        <iframe
-                            src="https://drive.google.com/file/d/1t2I7Sj0yX9BNAOwYaOjB5kw7zkOdtF3T/preview"
-                            title="Vídeo do Projeto 1"
-                            frameborder="0"
-                            allow="autoplay"
-                            allowfullscreen
-                            style="position:absolute; top:0; left:0; width:100%; height:100%;">
-                        </iframe>
-                    </div>
-                    <p class="text-center text-gray-200 text-sm mt-3 italic">Compilação de dados e divulgação sobre Covid</p>
-                </div>
-                <!-- Vídeo 2 — Google Drive -->
-                <div>
-                    <div style="position:relative; padding-bottom:56.25%; height:0; overflow:hidden; border-radius:0.5rem; box-shadow:0 8px 24px rgba(0,0,0,0.5);">
-                        <iframe
-                            src="https://drive.google.com/file/d/1M_X9Zh5xaH7_6HDUIXd0La30_2UkhrL2/preview"
-                            title="Vídeo do Projeto 2"
-                            frameborder="0"
-                            allow="autoplay"
-                            allowfullscreen
-                            style="position:absolute; top:0; left:0; width:100%; height:100%;">
-                        </iframe>
-                    </div>
-                    <p class="text-center text-gray-200 text-sm mt-3 italic">Fluxo do processo da Manutenção Respiradores</p>
-                </div>
-            </div>
-        </div>
-    </section>
+// Ganhos por projeto (%), arredondados, sem nome de cliente. Os cinco primeiros grupos são os 14 projetos Lean.
+const lean=n=>t(n+(n>1?' projetos Lean':' projeto Lean'),n+(n>1?' Lean projects':' Lean project'));
+const gains=[
+[t('Máquinas e equipamentos','Machinery'),[93,25,106,21,25]],
+[t('Têxtil e confecção','Textiles and apparel'),[31,54,22,30,61]],
+[t('Automotivo','Automotive'),[44,23]],
+[t('Alimentos','Food'),[92]],
+[t('Construção civil','Construction products'),[23]],
+[t('Autopeças','Auto parts'),[37,18,27,21],t('4 projetos Rota 2030','4 Rota 2030 projects')]];
+const x=v=>v/110*100;
+$('chart').innerHTML=gains.map(([n,g,o])=>`<div class="row"><div>${n}<small>${o||lean(g.length)}</small></div><div class="dots">${g.map(v=>`<i style="left:${x(v)}%"></i>`).join('')}${o?'':`<b style="left:${x(31)}%"></b>`}</div></div>`).join('')
++`<div class="row axis"><div></div><div class="dots">${[0,25,50,75,100].map(v=>`<span style="left:${x(v)}%">${v}%</span>`).join('')}</div></div>`;
 
-    <!-- Seção de Experiência Profissional -->
-    <section id="experiencia" class="py-16 px-4 section-with-bg">
-        <div class="overlay"></div>
-        <div class="max-w-7xl mx-auto content px-4">
-            <h2 class="text-3xl font-semibold section-heading">Experiência Profissional por Área</h2>
+const cases=[
+['+106%',t('Máquinas de grande porte','Large machinery'),t('Troca rápida de ferramentas, trabalho padronizado e 5S na montagem de plataformas.','Quick changeover (SMED), standard work and 5S in platform assembly.')],
+['+92%',t('Chocolates','Chocolate maker'),t('Fluxo contínuo, balanceamento de operadores e qualidade na fonte na montagem e embalagem.','Continuous flow, operator balancing and quality at the source in assembly and packing.')],
+['+61%',t('Confecção','Apparel maker'),t('Balanceamento de operadores e fluxo contínuo no caseado e na embalagem.','Operator balancing and continuous flow in buttonholing and packing.')],
+['100%',t('Entregas no prazo em implementos agrícolas','On-time delivery, agricultural equipment'),t('Antes eram 32%. O projeto de cultura Lean também eliminou 550 horas extras.','Up from 32%. The Lean culture project also eliminated 550 hours of overtime.')],
+['+37%',t('Fixadores automotivos','Automotive fasteners'),t('Mapa de fluxo de valor, simulação em FlexSim e troca rápida nas dobras, no Rota 2030.','Value stream mapping, FlexSim simulation and quick changeover in bending, under Rota 2030.')],
+[t('+20% ou +96%','+20% or +96%'),t('Estaleiro, em simulação','Boat builder, simulated'),t('O modelo em FlexSim comparou a produção com a adequação da planta atual (+20%) e com uma planta nova (+96%).','The FlexSim model compared output from adapting the current plant (+20%) with output from a new one (+96%).')]];
+$('cs').innerHTML=cases.map(c=>`<li><strong>${c[0]}</strong><h3>${c[1]}</h3><p>${c[2]}</p></li>`).join('');
 
-            <!-- Experiências de Gestão -->
-            <h3 class="text-2xl font-bold mb-4 text-white">Gestão</h3>
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12 items-center">
-                <div class="project-card p-6 rounded-lg" id="kl-card">
-                    <h4 class="text-xl font-bold mb-2">K&L Metrologia - Gerente de Marketing e Comercial</h4>
-                    <p class="text-gray-700 text-sm mb-2">(Ago/2023 - Jan/2024)</p>
-                    <ul class="list-disc list-inside text-gray-600 text-sm">
-						<li>Planejamento estratégico</li>
-						<li>Prospecção e Promoção web e redes sociais</li>
-						<li>Gestão de pessoas.</li></ul>
-                </div>
-                <div class="logo-carousel-container logo-carousel-vertical" id="vertical-carousel">
-                    <div class="logos-track">
-                        <div class="logo-item"><img src="https://markideng.github.io/web/KaVoLogo.png" alt="KaVo"></div>
-                        <div class="logo-item"><img src="https://markideng.github.io/web/WhirlpoolLogo.png" alt="Whirlpool"></div>
-                        <div class="logo-item"><img src="https://markideng.github.io/web/EmbracoLogo.png" alt="Embraco"></div>
-                        <div class="logo-item"><img src="https://markideng.github.io/web/TecnofibrasLogo.png" alt="Busscar"></div>
-                        <div class="logo-item"><img src="https://markideng.github.io/web/SOCIESCLogo.jpg" alt="Sociesc"></div>
-                        <div class="logo-item"><img src="https://markideng.github.io/web/SenaiLogo.png" alt="Senai"></div>
-                        <div class="logo-item"><img src="https://markideng.github.io/web/KaVoLogo.png" alt="KaVo"></div>
-                        <div class="logo-item"><img src="https://markideng.github.io/web/WhirlpoolLogo.png" alt="Whirlpool"></div>
-                        <div class="logo-item"><img src="https://markideng.github.io/web/EmbracoLogo.svg" alt="Embraco"></div>
-                        <div class="logo-item"><img src="https://markideng.github.io/web/TecnofibrasLogo.png" alt="Busscar"></div>
-                        <div class="logo-item"><img src="https://markideng.github.io/web/SOCIESCLogo.jpg" alt="Sociesc"></div>
-                        <div class="logo-item"><img src="https://markideng.github.io/web/SenaiLogo.png" alt="Senai"></div>
-                    </div>
-                </div>
-            </div>
+const jobs=[
+[t('fev/2024 a nov/2025','Feb 2024 – Nov 2025'),t('Líder de Projetos Industriais e Montagem','Project Leader, Industrial and Assembly Projects'),t('Whirlpool, como terceiro','Whirlpool, contractor'),[
+t('Liderança de projetos, com implantação de linhas de produção e novas áreas produtivas.','Led projects and implemented production lines and new manufacturing areas.'),
+t('Gestão de CAPEX, gestão de mudança e especificação de maquinário.','Managed project CAPEX and change management, and specified machinery.'),
+t('Validação técnica de novos produtos e processos.','Carried out technical validation of new products and processes.')]],
+[t('ago/2023 a jan/2024','Aug 2023 – Jan 2024'),t('Gerente de Marketing e Comercial','Marketing and Sales Manager'),'K&amp;L Metrologia',[
+t('Planejamento estratégico, prospecção de clientes e gestão da equipe.','Led strategic planning, customer prospecting and the team.')]],
+[t('abr/2017 a mai/2022','Apr 2017 – May 2022'),t('Consultor Empresarial, Lean e Simulação','Business Consultant, Lean and Simulation'),'SENAI (FIESC)',[
+t('Implantação de cultura Lean em indústrias de Santa Catarina.','Implemented Lean culture in manufacturing companies in Santa Catarina.'),
+t('Mapeamento de processos com BPM, mapa de fluxo de valor e BI.','Mapped processes with BPM, value stream mapping and BI.'),
+t('Simulação de produção em FlexSim para localizar gargalos.','Simulated production in FlexSim to locate bottlenecks.')]],
+[t('ago/2012 a jan/2016','Aug 2012 – Jan 2016'),t('Consultor Empresarial','Business Consultant'),'SOCIESC',[
+t('Gestão de projetos e pessoas com KPIs.','Managed projects and people using KPIs.'),
+t('Simulação de peças injetadas em polímeros.','Simulated injection-molded polymer parts.'),
+t('Elaboração e participação em editais.','Prepared and took part in calls for project funding.')]],
+[t('set/2010 a jan/2012','Sep 2010 – Jan 2012'),t('Especialista de Processos','Process Specialist'),'Embraco',[
+t('Validação de novos produtos na fabricação.','Validated new products in manufacturing.'),
+t('Gestão de Kaizens, redução de custos e melhoria de OEE com as equipes.','Managed Kaizen events and cost reduction, and worked with teams to improve OEE.')]],
+[t('jan/2009 a set/2010','Jan 2009 – Sep 2010'),t('Projetista de Produtos','Product Designer'),'Tecnofibras',[
+t('Viabilidade técnica, custos e orçamentos de peças automobilísticas.','Assessed technical feasibility, costs and quotes for automotive parts.'),
+t('Propostas e apresentações comerciais a clientes.','Presented technical and commercial proposals to customers.')]],
+[t('mai/2004 a mar/2008','May 2004 – Mar 2008'),t('Projetista de Produtos','Product Designer'),'Whirlpool',[
+t('Projetos de novos produtos e de redução de custo.','Designed new products and implemented cost-reduction projects.'),
+t('Pesquisas de mercado e visitas a clientes.','Conducted market research and customer visits.')]],
+[t('mar/1998 a dez/2002','Mar 1998 – Dec 2002'),t('Projetista de Produtos','Product Designer'),'KaVo',[
+t('Desenvolvimento de produtos e fornecedores, análise de custos industriais e melhoria de produtos.','Developed products and suppliers, analyzed industrial costs and improved products in production.')]]];
+$('jb').innerHTML=jobs.map(j=>`<li><div class="when">${j[0]}</div><div><h3>${j[1]}</h3><p>${j[2]}</p><ul>${j[3].map(b=>`<li>${b}</li>`).join('')}</ul></div></li>`).join('');
 
-            <!-- Experiências de Projetos -->
-            <h3 class="text-2xl font-bold mb-4 text-white">Projetos</h3>
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
-                <div class="project-card p-6 rounded-lg"><h4 class="text-xl font-bold mb-2">WHIRLPOOL - Líder de Projetos EPI e Montagem (Industrial)</h4><p class="text-gray-700 text-sm mb-2">(Fev/2024 - Atual)</p><ul class="list-disc list-inside text-gray-600 text-sm">
-					<li>Gestão de projetos e Capex de projeto</li>
-					<li>Gestão de mudança e especificação maquinários</li>
-					<li>Validação técnica novos produtos e processos</li></ul></div>
-                <div class="project-card p-6 rounded-lg"><h4 class="text-xl font-bold mb-2">Tecnofibras - Projetista de Produtos</h4><p class="text-gray-700 text-sm mb-2">(Jan/2009 - Set/2010)</p><ul class="list-disc list-inside text-gray-600 text-sm">
-					<li>Viabilidade técnica de peças automobilísticas</li>
-					<li>Levantamento de custos e orçamento</li>
-					<li>Propostas, visitas apresentações comerciais.</li></ul></div>
-                <div class="project-card p-6 rounded-lg"><h4 class="text-xl font-bold mb-2">WHIRLPOOL - Projetista de Produtos</h4><p class="text-gray-700 text-sm mb-2">(Mai/2004 – Mar/2008)</p><ul class="list-disc list-inside text-gray-600 text-sm">
-					<li>Desenvolver projetos de novos produtos</li>
-					<li>Pesquisas de mercado e visitas a clientes.</li>
-					<li>Implantação de projetos redução de custo.</li></ul></div>
-            </div>
+const dl=a=>a.map(d=>`<dt>${d[0]}</dt><dd>${d[1]}</dd>`).join('');
+$('ed').innerHTML=dl([
+[t('Graduação em Engenharia de Produção','Undergraduate degree, Production Engineering'),'UNISociesc (Tupy), 2010–2013'],
+[t('Pós-graduação em Marketing','Postgraduate program, Marketing'),'Faculdade Cenecista de Joinville, 2005–2006'],
+[t('Graduação em Desenho Industrial (Projeto de Produtos)','Undergraduate degree, Industrial Design (Product Design)'),'UTESC, 1999–2004'],
+[t('Técnico em Mecânica','Technical diploma, Mechanics'),'CIS Dario Geraldo Salles, 1991–1995'],
+[t('Cursos','Training'),t('Green Belt Six Sigma, Lean Office, gerenciamento de projetos, GD&amp;T, Poka Yoke, ISO/TS 16949, auditor interno ISO 14000, auditor de sistema da qualidade, confiabilidade de peças plásticas, reologia de polímeros (Moldflow), fundição, forjamento, custos industriais, propriedade intelectual.','Six Sigma Green Belt, Lean Office, project management, GD&amp;T, Poka Yoke, ISO/TS 16949, ISO 14000 internal auditor, quality system auditor, plastic part reliability, polymer rheology (Moldflow), casting, forging, industrial costs, intellectual property.')]]);
+$('sk').innerHTML=dl([
+[t('Projetos e lançamentos','Projects and launch'),t('CAPEX, especificação de equipamentos, gestão de mudança, validação de produtos e processos, MS Project, SAP','CAPEX, equipment specification, change management, product and process validation, MS Project, SAP')],
+[t('Melhoria de processos','Process improvement'),t('Lean, Kaizen, mapa de fluxo de valor, BPM, troca rápida, OEE, Poka Yoke, 5S, JIT, WCM, Ishikawa','Lean, Kaizen, value stream mapping, BPM, SMED, OEE, Poka Yoke, 5S, JIT, WCM, Ishikawa')],
+[t('Produto e qualidade','Product and quality'),t('GD&amp;T, FMEA, QFD, matriz Pugh, análise de custos, peças injetadas em polímeros','GD&amp;T, FMEA, QFD, Pugh matrix, cost analysis, injection-molded polymer parts')],
+['Software','Creo (Pro/E), NX, CATIA, Moldflow, FlexSim, Power BI, Looker Studio'],
+[t('Idiomas','Languages'),t('Português nativo, inglês avançado, espanhol intermediário','Native Portuguese, advanced English, intermediate Spanish')]]);
 
-            <!-- Experiências de Processo -->
-            <h3 class="text-2xl font-bold mb-4 text-white">Processo</h3>
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 items-start">
-                 <div class="project-card p-6 rounded-lg"><h4 class="text-xl font-bold mb-2">WHIRLPOOL - Líder de Projetos EPI e Montagem (Industrial)</h4><p class="text-gray-700 text-sm mb-2">(Fev/2024 - Nov/2025)</p><ul class="list-disc list-inside text-gray-600 text-sm">
-					<li>Gestão de projetos e Capex de projeto</li>
-					<li>Gestão de mudança e especificação maquinários</li>
-					<li>Validação técnica novos produtos e processos</li></ul></div>
-                <div class="project-card p-6 rounded-lg"><h4 class="text-xl font-bold mb-2">SENAI - Consultor Empresarial</h4><p class="text-gray-700 text-sm mb-2">(Abr/2017 - Mai/2022)</p><ul class="list-disc list-inside text-gray-600 text-sm">
-					<li>Implantação de Cultura Lean</li>
-					<li>Mapeamento de processo (BPM, MFV, BI)</li>
-					<li>Simulação de processo (Gargalos - Flexsim).</li></ul></div>
-                <div class="project-card p-6 rounded-lg"><h4 class="text-xl font-bold mb-2">SOCIESC - Consultor Empresarial</h4><p class="text-gray-700 text-sm mb-2">(Ago/2012 - Jan/2016)</p><ul class="list-disc list-inside text-gray-600 text-sm">
-					<li>Gestão de projetos e pessoas com KPIs</li>
-					<li>Edição e participação Editais</li>
-					<li>Simulação de peças injetadas em polímeros.</li></ul></div>
-                <div class="project-card p-6 rounded-lg"><h4 class="text-xl font-bold mb-2">EMBRACO - Especialista de Processos</h4><p class="text-gray-700 text-sm mb-2">(Set/2010 – Jan/2012)</p><ul class="list-disc list-inside text-gray-600 text-sm">
-					<li>Validação de novos produtos na fabricação</li>
-					<li>Gestão de Kaizens e redução de custos</li>
-					<li>Melhorar o indicador de OEE e equipes.</li></ul></div>
-                <div class="logo-carousel-container logo-carousel-horizontal col-span-1 md:col-span-2 lg:col-span-3 -mx-4">
-                    <div class="logos-track">
-                        <!-- Lista de logos original -->
-                        <div class="logo-item"><img src="https://markideng.github.io/web/BRFLogo.png" alt="BRF"></div>
-						<div class="logo-item"><img src="https://markideng.github.io/web/HidroLogo.png" alt="HidroAlcoa"></div>
-						<div class="logo-item"><img src="https://markideng.github.io/web/FibrafortLogo.jpg" alt="Fibrafort"></div>
-						<div class="logo-item"><img src="https://markideng.github.io/web/PortoItajaiLogo.jpg" alt="Porto Itajai"></div>
-						<div class="logo-item"><img src="https://markideng.github.io/web/RiosulenseLogo.webp" alt="Riosulense"></div>
-						<div class="logo-item"><img src="https://markideng.github.io/web/FeyLogo.png" alt="Fey"></div>
-                        <div class="logo-item"><img src="https://markideng.github.io/web/KoviLogo.png" alt="Kovi"></div>
-						<div class="logo-item"><img src="https://markideng.github.io/web/TuperLogo.png" alt="Tuper"></div>
-						<div class="logo-item"><img src="https://markideng.github.io/web/MinusaLogo.png" alt="Minusa"></div>
-						<div class="logo-item"><img src="https://markideng.github.io/web/CSMLogo.webp" alt="CSM"></div>
-						<div class="logo-item"><img src="https://markideng.github.io/web/KohmarLogo.png" alt="Kohmar"></div>
-						<div class="logo-item"><img src="https://markideng.github.io/web/FundipressLogo.jpeg" alt="Fundipress"></div>
-                        <div class="logo-item"><img src="https://markideng.github.io/web/SenaiLogo.png" alt="Senai"></div>
-                        <div class="logo-item"><img src="https://markideng.github.io/web/HybelLogo.png" alt="Hybel"></div>
-                        <div class="logo-item"><img src="https://markideng.github.io/web/TritonLogo.jpeg" alt="Triton"></div>
-                        <div class="logo-item"><img src="https://markideng.github.io/web/Menegotti Logo.png" alt="Menegotti"></div>
-                        <div class="logo-item"><img src="https://markideng.github.io/web/ArticoLogo.png" alt="Artico" class="logo-artico"></div>
-                        <div class="logo-item"><img src="https://markideng.github.io/web/2RiosLogo.png" alt="2Rios"></div>
-                        <div class="logo-item"><img src="https://markideng.github.io/web/ChantelleLogo.png" alt="Chantelle" class="logo-chantelle"></div>
-                        <div class="logo-item"><img src="https://markideng.github.io/web/AfribLogo.png" alt="Afrb"></div>
-                        <div class="logo-item"><img src="https://markideng.github.io/web/AcquamiresLogo.png" alt="Acquamires"></div>
-                        <div class="logo-item"><img src="https://markideng.github.io/web/FrigolasteLogo.jpg" alt="Frigolaste"></div>
-                        <div class="logo-item"><img src="https://markideng.github.io/web/rohden_queimadores_logo.jpeg" alt="Rohden"></div>
-                        <div class="logo-item"><img src="https://markideng.github.io/web/AlcoaLogo.webp" alt="Alcoa"></div>
-                        <!-- Lista de logos duplicada para o efeito de loop -->
-                        <div class="logo-item"><img src="https://markideng.github.io/web/BRFLogo.png" alt="BRF"></div>
-						<div class="logo-item"><img src="https://markideng.github.io/web/HidroLogo.png" alt="HidroAlcoa"></div>
-						<div class="logo-item"><img src="https://markideng.github.io/web/FibrafortLogo.jpg" alt="Fibrafort"></div>
-						<div class="logo-item"><img src="https://markideng.github.io/web/PortoItajaiLogo.jpg" alt="Porto Itajai"></div>
-						<div class="logo-item"><img src="https://markideng.github.io/web/RiosulenseLogo.webp" alt="Riosulense"></div>
-						<div class="logo-item"><img src="https://markideng.github.io/web/FeyLogo.png" alt="Fey"></div>
-                        <div class="logo-item"><img src="https://markideng.github.io/web/KoviLogo.png" alt="Kovi"></div>
-						<div class="logo-item"><img src="https://markideng.github.io/web/TuperLogo.png" alt="Tuper"></div>
-						<div class="logo-item"><img src="https://markideng.github.io/web/MinusaLogo.png" alt="Minusa"></div>
-						<div class="logo-item"><img src="https://markideng.github.io/web/CSMLogo.webp" alt="CSM"></div>
-						<div class="logo-item"><img src="https://markideng.github.io/web/KohmarLogo.png" alt="Kohmar"></div>
-						<div class="logo-item"><img src="https://markideng.github.io/web/FundipressLogo.jpeg" alt="Fundipress"></div>
-                        <div class="logo-item"><img src="https://markideng.github.io/web/SenaiLogo.png" alt="Senai"></div>
-                        <div class="logo-item"><img src="https://markideng.github.io/web/HybelLogo.png" alt="Hybel"></div>
-                        <div class="logo-item"><img src="https://markideng.github.io/web/TritonLogo.jpeg" alt="Triton"></div>
-                        <div class="logo-item"><img src="https://markideng.github.io/web/Menegotti Logo.png" alt="Menegotti"></div>
-                        <div class="logo-item"><img src="https://markideng.github.io/web/ArticoLogo.png" alt="Artico" class="logo-artico"></div>
-                        <div class="logo-item"><img src="https://markideng.github.io/web/2RiosLogo.png" alt="2Rios"></div>
-                        <div class="logo-item"><img src="https://markideng.github.io/web/ChantelleLogo.png" alt="Chantelle" class="logo-chantelle"></div>
-                        <div class="logo-item"><img src="https://markideng.github.io/web/AfribLogo.png" alt="Afrb"></div>
-                        <div class="logo-item"><img src="https://markideng.github.io/web/AcquamiresLogo.png" alt="Acquamires"></div>
-                        <div class="logo-item"><img src="https://markideng.github.io/web/FrigolasteLogo.jpg" alt="Frigolaste"></div>
-                        <div class="logo-item"><img src="https://markideng.github.io/web/rohden_queimadores_logo.jpeg" alt="Rohden"></div>
-                        <div class="logo-item"><img src="https://markideng.github.io/web/AlcoaLogo.webp" alt="Alcoa"></div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-    
-    <!-- Seção de Educação -->
-    <section id="educacao" class="py-16 px-4 section-with-bg">
-        <div class="overlay"></div>
-        <div class="max-w-4xl mx-auto content">
-            <h2 class="text-3xl font-semibold section-heading">Educação</h2>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-                <div class="p-4 rounded-lg bg-white bg-opacity-20 hover:bg-opacity-30 transition-all">
-                    <h3 class="text-xl font-bold mb-2 text-white">Pós-Graduação em Marketing</h3>
-                    <p class="text-gray-200">Faculdade Cenecista Joinville (FCJ)</p>
-                    <p class="text-gray-300 text-sm mt-1">2005 a 2006</p>
-                </div>
-                <div class="p-4 rounded-lg bg-white bg-opacity-20 hover:bg-opacity-30 transition-all">
-                    <h3 class="text-xl font-bold mb-2 text-white">Graduação em Engenharia de Produção</h3>
-                    <p class="text-gray-200">UNISociesc – TUPY</p>
-                    <p class="text-gray-300 text-sm mt-1">2010 a 2013</p>
-                </div>
-                <div class="p-4 rounded-lg bg-white bg-opacity-20 hover:bg-opacity-30 transition-all">
-                    <h3 class="text-xl font-bold mb-2 text-white">Graduação em Desenho Industrial (Projeto de Produtos)</h3>
-                    <p class="text-gray-200">UTESC</p>
-                    <p class="text-gray-300 text-sm mt-1">1999 a 2004</p>
-                </div>
-                <div class="p-4 rounded-lg bg-white bg-opacity-20 hover:bg-opacity-30 transition-all">
-                    <h3 class="text-xl font-bold mb-2 text-white">Técnico em Mecânica</h3>
-                    <p class="text-gray-200">CIS - Dario Geraldo Salles</p>
-                    <p class="text-gray-300 text-sm mt-1">1991 a 1995</p>
-                </div>
-            </div>
-        </div>
-    </section>
+$('r').innerHTML=Array.from({length:36},(_,i)=>`<circle cx="${20+i*40}" cy="233" r="8"/>`).join('');
 
-    <!-- Seção de Habilidades e Ferramentas -->
-    <section id="habilidades" class="py-16 px-4 section-with-bg">
-        <div class="overlay"></div>
-        <div class="max-w-4xl mx-auto content">
-            <h2 class="text-3xl font-semibold section-heading">Habilidades e Ferramentas</h2>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-                <div class="skill-item cursor-pointer p-4 rounded-lg bg-white bg-opacity-20 hover:bg-opacity-30 transition-all"><h3 class="text-xl font-bold mb-2 text-white">Idiomas</h3><ul class="list-disc list-inside text-gray-200"><li data-skill="Inglês Avançado">Inglês (Avançado)</li><li data-skill="Espanhol Intermediário">Espanhol (Intermediário)</li></ul></div>
-                <div class="skill-item cursor-pointer p-4 rounded-lg bg-white bg-opacity-20 hover:bg-opacity-30 transition-all"><h3 class="text-xl font-bold mb-2 text-white">Ferramentas e Software</h3><ul class="list-disc list-inside text-gray-200"><li data-skill="Power BI">Power BI</li> <li data-skill="Datastudio">Datastudio</li> <li data-skill="Flexsim">Flexsim</li> <li data-skill="Moldflow">Moldflow</li> <li data-skill="CREO (PRO-E)">CREO (PRO-E)</li> <li data-skill="NX">NX</li> <li data-skill="Catia">Catia</li> <li data-skill="SAP">SAP</li> <li data-skill="MS Project">MS Project</li> <li data-skill="Microsoft Office">Microsoft Office</li> <li data-skill="Google Tools">Google.</li></ul></div>
-                <div class="skill-item cursor-pointer p-4 rounded-lg bg-white bg-opacity-20 hover:bg-opacity-30 transition-all"><h3 class="text-xl font-bold mb-2 text-white">Metodologias e Conceitos</h3><ul class="list-disc list-inside text-gray-200"><li data-skill="Green Belt Six Sigma">Green Belt Six Sigma</li> <li data-skill="Lean Office">Lean Office</li> <li>Ferros Fundidos e Defeitos de Fundição</li> <li>Confiabilidade de Peças Plástico</li> <li data-skill="Reologia de Polímeros - Moldflow">Reologia de Polímeros - Moldflow</li> <li>Forjamento</li> <li>Poka Yoke</li> <li>ISO TS 16949</li> <li>Auditor Interno ISO 14000</li> <li>Propriedade Industrial e Intelectual</li> <li>Leader Training - PNL</li> <li>Auditores de Sistema da Qualidade</li> <li>Custos Industriais</li> <li>Gerenciamento de Projetos</li> <li>GD&T</li> <li>Pesquisas de Mercado</li> <li>Kaizen</li> <li>LEAN</li> <li>JIT</li> <li>OEE</li> <li>5S</li> <li>5 Porquês</li> <li>Matriz Pugh</li> <li>FMEA</li> <li>QFD</li> <li>BSC</li> <li>SWOT</li> <li>Diagrama de Ishikawa</li> <li>Brainstorming</li></ul></div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Seção de Cursos e Treinamentos -->
-    <section id="cursos" class="py-16 px-4 section-with-bg">
-        <div class="overlay"></div>
-        <div class="max-w-4xl mx-auto content">
-            <h2 class="text-3xl font-semibold section-heading">Cursos e Treinamentos</h2>
-            <div class="grid grid-cols-1 gap-8">
-                <div class="p-4 rounded-lg bg-white bg-opacity-20 hover:bg-opacity-30 transition-all">
-                    <h3 class="text-xl font-bold mb-3 text-white">Formações Complementares</h3>
-                    <ul class="list-disc list-inside text-gray-200">
-                        <li>Green Belt Six Sigma</li>
-                        <li>Lean Office</li>
-                        <li>Ferros Fundidos e Defeitos de Fundição</li>
-                        <li>Confiabilidade de Peças Plástico</li>
-                        <li>Caracterização e Reologia de Polímeros - Moldflow</li>
-                        <li>Forjamento</li>
-                        <li>Poka Yoke</li>
-                        <li>ISO TS 16949</li>
-                        <li>Auditor Interno ISO 14000</li>
-                        <li>Propriedade Industrial e Intelectual</li>
-                        <li>Leader Training - PNL</li>
-                        <li>Auditores de Sistema da Qualidade</li>
-                        <li>Custos Industriais</li>
-                        <li>Gerenciamento de Projetos</li>
-                        <li>GD&T</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Seção de Contato -->
-    <section id="contato" class="py-16 px-4 section-with-bg">
-        <div class="overlay"></div>
-        <div class="max-w-4xl mx-auto text-center content">
-            <h2 class="text-3xl font-semibold section-heading">Contato</h2>
-            <p class="text-lg mb-4">Fique à vontade para entrar em contato:</p>
-            <div class="space-y-4">
-                <p class="text-lg"><a href="mailto:kleber@markideng.com" class="text-blue-300 hover:underline">kleber@markideng.com</a></p>
-                <p class="text-lg"><a href="https://www.markideng.com" target="_blank" rel="noopener noreferrer" class="text-blue-300 hover:underline">www.markideng.com</a></p>
-                <p class="text-lg"><a href="https://linkedin.com/in/markideng/" target="_blank" rel="noopener noreferrer" class="text-blue-300 hover:underline">linkedin.com/in/markideng/</a></p>
-            </div>
-        </div>
-    </section>
-
-    <!-- Rodapé -->
-    <footer class="header-bg py-8 px-4 text-center text-sm rounded-t-lg">
-        <p>&copy; 2025 Markideng. Todos os direitos reservados.</p>
-    </footer>
-
-    <!-- Modal de Habilidades -->
-    <div id="skillModalBackdrop" class="skill-modal-backdrop">
-        <div class="skill-modal-content">
-            <button id="skillModalClose" class="skill-modal-close">&times;</button>
-            <h3 id="skillModalTitle" class="text-2xl font-bold mb-4"></h3>
-            <div id="skillModalLoading" class="skill-modal-loading"><div class="spinner"></div></div>
-            <p id="skillModalDescription" class="text-gray-700"></p>
-        </div>
-    </div>
-
-    <script>
-        // Função para ajustar o tamanho do carrossel vertical
-        function adjustCarouselSize() {
-            const klCard = document.getElementById('kl-card');
-            const verticalCarousel = document.getElementById('vertical-carousel');
-            if (klCard && verticalCarousel) {
-                const cardHeight = klCard.offsetHeight;
-                const cardWidth = klCard.offsetWidth;
-                verticalCarousel.style.height = `${cardHeight}px`;
-                verticalCarousel.style.width = `${cardWidth}px`;
-            }
-        }
-
-        // Ajustar no carregamento da página e no redimensionamento da janela
-        window.addEventListener('load', adjustCarouselSize);
-        window.addEventListener('resize', adjustCarouselSize);
-        
-        // Link do logo para o topo
-        document.getElementById('home-logo-link').addEventListener('click', function(e) {
-            e.preventDefault();
-            window.scrollTo({
-                top: 0,
-                behavior: 'smooth'
-            });
-        });
-
-        // Rolagem suave e destaque do menu
-        document.querySelectorAll('a.nav-link[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                document.querySelector(this.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
-            });
-        });
-
-        const sections = document.querySelectorAll('section');
-        const navWrappers = document.querySelectorAll('.nav-hex-wrapper');
-        window.addEventListener('scroll', () => {
-            let current = '';
-            const scrollY = window.pageYOffset;
-            const bodyHeight = document.body.offsetHeight;
-            const windowHeight = window.innerHeight;
-
-            if ((windowHeight + scrollY) >= bodyHeight - 5) {
-                current = sections[sections.length - 1].getAttribute('id');
-            } else {
-                sections.forEach(section => {
-                    const sectionTop = section.offsetTop - 70;
-                    if (scrollY >= sectionTop) {
-                        current = section.getAttribute('id');
-                    }
-                });
-            }
-
-            navWrappers.forEach(wrapper => {
-                wrapper.classList.remove('active');
-                if (wrapper.dataset.section === current) {
-                    wrapper.classList.add('active');
-                }
-            });
-        });
-        window.addEventListener('load', () => {
-            if (navWrappers.length > 0) navWrappers[0].classList.add('active');
-        });
-
-        // Lógica do Carrossel Principal
-        const carousels = document.querySelectorAll('.carousel-container');
-        carousels.forEach(carousel => {
-            const images = carousel.querySelectorAll('.carousel-image');
-            const prevButton = carousel.querySelector('.carousel-button.prev');
-            const nextButton = carousel.querySelector('.carousel-button.next');
-            const dots = carousel.querySelectorAll('.dot');
-            let currentIndex = 0;
-            let interval;
-
-            function showImage(index) {
-                if(images.length === 0) return;
-                images.forEach((img) => img.classList.remove('active'));
-                dots.forEach((dot) => dot.classList.remove('active'));
-                images[index].classList.add('active');
-                dots[index].classList.add('active');
-            }
-
-            function nextImage() {
-                if(images.length === 0) return;
-                currentIndex = (currentIndex + 1) % images.length;
-                showImage(currentIndex);
-            }
-
-            function startCarousel() {
-                stopCarousel();
-                interval = setInterval(nextImage, 3000);
-            }
-
-            function stopCarousel() {
-                clearInterval(interval);
-            }
-
-            if(prevButton && nextButton){
-                prevButton.addEventListener('click', () => {
-                    stopCarousel();
-                    currentIndex = (currentIndex - 1 + images.length) % images.length;
-                    showImage(currentIndex);
-                    startCarousel();
-                });
-
-                nextButton.addEventListener('click', () => {
-                    stopCarousel();
-                    nextImage();
-                    startCarousel();
-                });
-            }
-
-            dots.forEach(dot => {
-                dot.addEventListener('click', (e) => {
-                    stopCarousel();
-                    currentIndex = parseInt(e.target.dataset.index);
-                    showImage(currentIndex);
-                    startCarousel();
-                });
-            });
-            
-            if(images.length > 0) {
-                showImage(currentIndex);
-                startCarousel();
-            }
-        });
-
-        // Lógica do Modal de Habilidades
-        const skillItems = document.querySelectorAll('#habilidades li[data-skill]');
-        const skillModalBackdrop = document.getElementById('skillModalBackdrop');
-        const skillModalClose = document.getElementById('skillModalClose');
-        const skillModalTitle = document.getElementById('skillModalTitle');
-        const skillModalLoading = document.getElementById('skillModalLoading');
-        const skillModalDescription = document.getElementById('skillModalDescription');
-
-        skillItems.forEach(item => {
-            item.addEventListener('click', async () => {
-                const skillName = item.dataset.skill;
-                skillModalTitle.textContent = skillName;
-                skillModalDescription.textContent = '';
-                skillModalLoading.style.display = 'flex';
-                skillModalBackdrop.classList.add('show');
-
-                try {
-                    const prompt = `Explique o conceito de "${skillName}" de forma concisa e relevante para um contexto profissional.`;
-                    const payload = { contents: [{ role: "user", parts: [{ text: prompt }] }] };
-                    const apiKey = "";
-                    const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
-                    
-                    const response = await fetch(apiUrl, {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify(payload)
-                    });
-                    const result = await response.json();
-
-                    if (result.candidates && result.candidates[0]?.content?.parts?.[0]?.text) {
-                        skillModalDescription.textContent = result.candidates[0].content.parts[0].text;
-                    } else {
-                        skillModalDescription.textContent = 'Não foi possível obter a explicação. Tente novamente.';
-                    }
-                } catch (error) {
-                    console.error('Erro ao chamar a API Gemini:', error);
-                    skillModalDescription.textContent = 'Erro ao carregar a explicação. Verifique sua conexão ou tente mais tarde.';
-                } finally {
-                    skillModalLoading.style.display = 'none';
-                }
-            });
-        });
-
-        skillModalClose.addEventListener('click', () => {
-            skillModalBackdrop.classList.remove('show');
-        });
-        skillModalBackdrop.addEventListener('click', (e) => {
-            if (e.target === skillModalBackdrop) {
-                skillModalBackdrop.classList.remove('show');
-            }
-        });
-    </script>
+const set=l=>{root.dataset.l=l;root.lang=l==='pt'?'pt-BR':'en';for(const k of['pt','en'])$('b-'+k).setAttribute('aria-pressed',k===l)};
+const save=l=>{set(l);try{localStorage.setItem('lang',l)}catch{}};
+$('b-pt').onclick=()=>save('pt');$('b-en').onclick=()=>save('en');
+// O link com #en ou #pt abre já no idioma; sem isso, vale a última escolha e depois o navegador.
+const fromHash=()=>{const h=location.hash.slice(1);if(h==='pt'||h==='en'){set(h);return true}};
+let old;try{old=localStorage.getItem('lang')}catch{}
+if(!fromHash())set(old==='pt'||old==='en'?old:/^pt/i.test(navigator.language)?'pt':'en');
+addEventListener('hashchange',fromHash);
+}
+</script>
 </body>
 </html>

@@ -7,22 +7,48 @@ const V = (x, y, z) => new T.Vector3(x, y, z);
 
 // Um produto = sólido escuro (esconde as linhas de trás) + arestas luminosas.
 function produto(monta) {
-  const g = new T.Group(), segs = { [AZ]: [], [AM]: [], [BR]: [] };
+  const g = new T.Group(), massa = [], segs = { [AZ]: [], [AM]: [], [BR]: [] };
   const escuro = new T.MeshBasicMaterial({ color: 0x050d16, polygonOffset: true, polygonOffsetFactor: 2, polygonOffsetUnits: 2, side: T.DoubleSide });
   const linha = (cor, ...p) => { for (let i = 1; i < p.length; i++) segs[cor].push(p[i - 1], p[i]); };
   const solido = (geo, cor, m = new T.Matrix4(), ang = 24, arestas = true) => {
-    geo.applyMatrix4(m); g.add(new T.Mesh(geo, escuro));
+    geo.applyMatrix4(m); const pos = (geo.index ? geo.toNonIndexed() : geo).attributes.position.array; for (let i = 0; i < pos.length; i++) massa.push(pos[i]);
     if (!arestas) return;
     const a = new T.EdgesGeometry(geo, ang).attributes.position;
     for (let i = 0; i < a.count; i++) segs[cor].push(new T.Vector3().fromBufferAttribute(a, i));
   };
   const caixa = (cor, w, h, d, x, y, z) => solido(new T.BoxGeometry(w, h, d), cor, new T.Matrix4().makeTranslation(x, y, z));
   const circulo = (cor, r, f, n = 28) => linha(cor, ...Array.from({ length: n + 1 }, (_, i) => f(r * Math.cos(i / n * 2 * Math.PI), r * Math.sin(i / n * 2 * Math.PI))));
-  monta({ linha, solido, caixa, circulo });
+  // Cilindro com o eixo em x, y ou z; r1 é o raio do topo e r2 o da base.
+  const cil3 = (cor, r1, r2, h, x, y, z, eixo = 'y', n = 20, lados = n > 8 && h > .24) => {
+    const m = new T.Matrix4().makeTranslation(x, y, z).multiply(eixo === 'x' ? new T.Matrix4().makeRotationZ(Math.PI / 2) : eixo === 'z' ? new T.Matrix4().makeRotationX(Math.PI / 2) : new T.Matrix4());
+    solido(new T.CylinderGeometry(r1, r2, h, n), cor, m, 40);
+    if (lados) for (let k = 0; k < 6; k++) { const a = k * Math.PI / 3 + .3, c = Math.cos(a), d = Math.sin(a); linha(cor, V(r1 * c, h / 2, r1 * d).applyMatrix4(m), V(r2 * c, -h / 2, r2 * d).applyMatrix4(m)); }
+  };
+  const roda = (r, larg, x, y, z) => { cil3(AM, r, r, larg, x, y, z, 'z', 22, false); const f = z + Math.sign(z) * (larg / 2 + .01); circulo(AM, r * .55, (a, b) => V(x + a, y + b, f), 16); };
+  // Corpo arredondado a partir da silhueta lateral: contorno cheio no meio e reduzido nos lados.
+  const corpo = (cor, pts, esp, k = .76) => {
+    const n = pts.length, cx = pts.reduce((a, q) => a + q[0], 0) / n, cy = pts.reduce((a, q) => a + q[1], 0) / n;
+    const lado = z => pts.map(q => V(cx + (q[0] - cx) * k, cy + (q[1] - cy) * k, z)), M = pts.map(q => V(q[0], q[1], 0)), A = lado(esp), B = lado(-esp), v = [];
+    const tri = T.ShapeUtils.triangulateShape(pts.map(q => new T.Vector2(q[0], q[1])), []);
+    for (const L of [A, B]) {
+      for (const t of tri) for (const i of t) v.push(...L[i].toArray());
+      for (let i = 0; i < n; i++) { const j = (i + 1) % n; for (const q of [M[i], M[j], L[j], M[i], L[j], L[i]]) v.push(...q.toArray()); linha(cor, L[i], L[j]); if (i % 2) linha(cor, M[i], L[i]); }
+    }
+    for (let i = 0; i < n; i++) linha(cor, M[i], M[(i + 1) % n]);
+    solido(new T.BufferGeometry().setAttribute('position', new T.Float32BufferAttribute(v, 3)), cor, undefined, 1, false);
+  };
+  const tubo = (cor, pts, raio) => {
+    const N = 20, geo = new T.TubeGeometry(new T.CatmullRomCurve3(pts), N, raio, 8), a = geo.attributes.position, at = (i, j) => new T.Vector3().fromBufferAttribute(a, i * 9 + j);
+    for (let j = 0; j < 8; j += 2) linha(cor, ...Array.from({ length: N + 1 }, (_, i) => at(i, j)));
+    for (let i = 0; i <= N; i += 5) linha(cor, ...Array.from({ length: 9 }, (_, j) => at(i, j)));
+    solido(geo, cor, undefined, 1, false);
+  };
+  monta({ linha, solido, caixa, circulo, cil: cil3, roda, corpo, tubo });
+  if (massa.length) g.add(new T.Mesh(new T.BufferGeometry().setAttribute('position', new T.Float32BufferAttribute(massa, 3)), escuro));
   const cil = new T.CylinderGeometry(1, 1, 1, 6, 1, true), M = new T.Matrix4(), q = new T.Quaternion(), up = V(0, 1, 0);
   for (const cor in segs) {
     const s = segs[cor], n = s.length / 2; if (!n) continue;
-    for (const [r, op, c] of [[.017, 1, new T.Color(+cor).lerp(new T.Color(0xffffff), .35)], [.045, .3, new T.Color(+cor)], [.1, .1, new T.Color(+cor)]]) {
+    for (const [r, op, c] of [[.024, 1, new T.Color(+cor).lerp(new T.Color(0xffffff), .35)], [.06, .3, new T.Color(+cor)], [.13, .1, new T.Color(+cor)]]) {
       const im = new T.InstancedMesh(cil, new T.MeshBasicMaterial({ color: c, transparent: op < 1, opacity: op, blending: op < 1 ? T.AdditiveBlending : T.NormalBlending, depthWrite: op === 1 }), n);
       for (let i = 0; i < n; i++) {
         const a = s[2 * i], b = s[2 * i + 1], d = b.clone().sub(a), L = d.length() || 1e-4;
@@ -114,16 +140,111 @@ const compressor = ({ solido, linha, circulo, caixa }) => {
   tubo(-.75, .7, 2.3); tubo(-.95, .3, 1.9);
 };
 
-const lista = [geladeira, carro, lingotes, camisa, navio, refrigerador, compressor];
-const rot = [-.5, -.55, .6, -.35, -.5, -.6, .4];
+const betoneira = ({ solido, linha, circulo, caixa, cil, roda }) => {
+  const perfil = [[0, 0], [.5, .02], [.95, .55], [.95, 1.05], [.52, 1.85]], m = new T.Matrix4().makeTranslation(-.35, 1.05, 0).multiply(new T.Matrix4().makeRotationZ(-.62));
+  const P = (x, y, z) => V(x, y, z).applyMatrix4(m);
+  solido(new T.LatheGeometry(perfil.map(q => new T.Vector2(q[0], q[1])), 24), BR, m, 1, false);
+  for (const [i, c] of [[1, BR], [2, AM], [3, AM], [4, BR]]) circulo(c, perfil[i][0], (a, b) => P(a, perfil[i][1], b), 24);
+  for (let k = 0; k < 8; k++) { const a = k * Math.PI / 4; linha(BR, ...perfil.slice(1).map(q => P(q[0] * Math.cos(a), q[1], q[0] * Math.sin(a)))); }
+  for (const z of [1.08, -1.08]) { linha(AZ, V(-1.1, .1, z), V(0, 1.75, z), V(1.1, .1, z), V(-1.1, .1, z)); linha(AZ, V(0, 1.75, z), P(0, .8, z * .88)); }
+  linha(AZ, V(1.1, .1, -1.08), V(1.1, .1, 1.08)); linha(AZ, V(-1.1, .1, -1.08), V(-1.1, .1, 1.08));
+  caixa(AZ, .6, .6, .6, -1.35, .95, 0);
+  roda(.38, .16, -1.1, .38, 1.22); roda(.38, .16, -1.1, .38, -1.22);
+};
+const trator = ({ caixa, linha, cil, roda }) => {
+  caixa(AZ, 1.9, .75, .8, .85, 1.3, 0); caixa(AZ, 1.1, .7, 1, -.8, 1.2, 0);
+  caixa(BR, 1.15, 1.15, 1.1, -.75, 2.12, 0); caixa(AZ, 1.4, .13, 1.35, -.75, 2.78, 0);
+  for (const y of [1.1, 1.3, 1.5]) linha(BR, V(1.81, y, -.3), V(1.81, y, .3));
+  for (const s of [.41, -.41]) for (const x of [.3, .6, .9]) linha(AZ, V(x, 1.12, s), V(x + .18, 1.5, s));
+  cil(BR, .07, .07, .85, .75, 2.08, 0, 'y', 8);
+  for (const s of [1, -1]) { roda(.98, .42, -.95, .98, s * .82); roda(.52, .3, 1.35, .52, s * .66); }
+};
+const onibus = ({ caixa, linha, roda }) => {
+  caixa(AM, 4.9, 1.95, 1.5, 0, 1.45, 0);
+  for (const s of [.76, -.76]) {
+    for (let i = 0; i < 6; i++) { const x = -2.25 + i * .66; linha(BR, V(x, 1.45, s), V(x + .54, 1.45, s), V(x + .54, 2.1, s), V(x, 2.1, s), V(x, 1.45, s)); }
+    linha(BR, V(1.75, .6, s), V(1.75, 2.1, s), V(2.25, 2.1, s), V(2.25, .6, s)); linha(BR, V(2, .6, s), V(2, 2.1, s));
+    linha(AZ, V(-2.45, 1.15, s), V(1.7, 1.15, s));
+    roda(.42, .22, -1.45, .42, s * .72); roda(.42, .22, 1.2, .42, s * .72);
+  }
+  for (const x of [2.46, -2.46]) linha(BR, V(x, 1.3, -.62), V(x, 1.3, .62), V(x, 2.1, .62), V(x, 2.1, -.62), V(x, 1.3, -.62));
+  for (const z of [-.5, .5]) linha(BR, V(2.47, .8, z - .14), V(2.47, .8, z + .14));
+};
+const escapamento = ({ cil, tubo }) => {
+  tubo(AZ, [V(-2.6, 2.1, 0), V(-2.2, 2.05, 0), V(-1.75, 1.5, 0), V(-1.3, 1.25, 0)], .17);
+  cil(BR, .42, .42, .1, -2.62, 2.1, 0, 'x', 6);
+  cil(AM, .2, .36, .25, -1.2, 1.25, 0, 'x'); cil(AM, .36, .36, .75, -.7, 1.25, 0, 'x'); cil(AM, .36, .2, .25, -.2, 1.25, 0, 'x');
+  tubo(AZ, [V(-.1, 1.25, 0), V(.2, 1.25, 0), V(.45, 1.05, 0), V(.7, 1.05, 0)], .17);
+  cil(BR, .62, .62, 1.5, 1.4, 1.05, 0, 'x', 24); cil(BR, .63, .63, .1, .95, 1.05, 0, 'x', 24); cil(BR, .63, .63, .1, 1.85, 1.05, 0, 'x', 24);
+  tubo(AZ, [V(2.1, 1.2, .2), V(2.35, 1.2, .2), V(2.6, 1.15, .2)], .15); tubo(AZ, [V(2.1, 1.2, -.25), V(2.35, 1.2, -.25), V(2.6, 1.15, -.25)], .15);
+};
+const cadeira = ({ caixa }) => {
+  caixa(AZ, 1.4, .14, 1.35, 0, 1.3, 0);
+  for (const x of [-.6, .6]) { caixa(BR, .13, 1.25, .13, x, .62, .58); caixa(BR, .13, 3, .13, x, 1.5, -.6); }
+  for (const y of [1.85, 2.3, 2.75]) caixa(AM, 1.1, .24, .08, 0, y, -.6);
+  caixa(BR, 1.1, .08, .08, 0, .55, .58); for (const x of [-.6, .6]) caixa(BR, .08, .08, 1.1, x, .4, 0);
+};
+const injetora = ({ caixa, cil, linha }) => {
+  caixa(AZ, 5, .8, 1.3, 0, .45, 0);
+  for (const x of [-2.25, -.55]) caixa(BR, .22, 1.35, 1.2, x, 1.55, 0);
+  caixa(BR, .2, 1.35, 1.2, -1.5, 1.55, 0); caixa(AM, .28, .8, .8, -1.24, 1.55, 0); caixa(AM, .28, .8, .8, -.82, 1.55, 0);
+  for (const y of [1.05, 2.05]) for (const z of [-.5, .5]) cil(AZ, .06, .06, 1.7, -1.4, y, z, 'x', 6);
+  cil(BR, .22, .22, 1.7, .4, 1.55, 0, 'x', 14); for (const x of [0, .35, .7]) cil(AM, .27, .27, .18, x, 1.55, 0, 'x', 14);
+  cil(AM, .5, .12, .7, 1.05, 2.3, 0, 'y', 4); caixa(AZ, 1.15, 1, 1, 1.75, 1.38, 0);
+  linha(BR, V(1.4, 1.65, .51), V(1.8, 1.65, .51), V(1.8, 1.3, .51), V(1.4, 1.3, .51), V(1.4, 1.65, .51));
+};
+const paquimetro = ({ solido, linha, cil, caixa }) => {
+  const b = (cor, pts, d) => solido(extr(pts, d), cor);
+  b(BR, [[-2.4, 1.85], [-2.4, .45], [-2.25, .4], [-1.85, 1.35], [-1.85, 1.85], [2.6, 1.85], [2.6, 2.25], [-1.95, 2.25], [-2.2, 2.85], [-2.4, 2.25]], .16);
+  b(AZ, [[-.95, 1.7], [-.95, .45], [-.8, .4], [-.4, 1.35], [-.4, 1.6], [.75, 1.6], [.75, 2.4], [-.5, 2.4], [-.72, 2.85], [-.95, 2.4]], .3);
+  for (let i = 0; i < 17; i++) { const x = .9 + i * .1; linha(AM, V(x, 1.87, .09), V(x, i % 5 ? 1.99 : 2.12, .09)); }
+  for (let i = 0; i < 9; i++) { const x = -1.8 + i * .1; linha(AM, V(x, 1.87, .09), V(x, i % 5 ? 1.99 : 2.12, .09)); }
+  for (let i = 0; i < 9; i++) { const x = -.35 + i * .11; linha(AM, V(x, 1.68, .16), V(x, i % 4 ? 1.8 : 1.9, .16)); }
+  cil(AM, .16, .16, .2, .5, 1.52, 0, 'z', 12); cil(AM, .1, .1, .2, 0, 2.5, 0, 'y', 8);
+};
+const bomba = ({ caixa, cil, linha }) => {
+  caixa(BR, 4, .14, 1.4, .1, .12, 0);
+  cil(AZ, .88, .88, .55, -1, 1.15, 0, 'x', 24); cil(AZ, .6, .6, .1, -1.33, 1.15, 0, 'x', 20);
+  cil(AZ, .3, .3, .5, -1.6, 1.15, 0, 'x', 14); cil(AM, .5, .5, .12, -1.9, 1.15, 0, 'x', 16);
+  cil(AZ, .26, .26, .75, -1, 2.2, .45, 'y', 14); cil(AM, .46, .46, .12, -1, 2.6, .45, 'y', 16);
+  cil(BR, .24, .24, .7, -.4, 1.15, 0, 'x', 12); cil(AM, .36, .36, .18, -.3, 1.15, 0, 'x', 12);
+  cil(BR, .72, .72, 1.7, .95, 1.15, 0, 'x', 24); cil(BR, .6, .6, .2, 1.9, 1.15, 0, 'x', 20);
+  for (let k = 0; k < 12; k++) { const a = k * Math.PI / 6; linha(BR, V(.2, 1.15 + .74 * Math.cos(a), .74 * Math.sin(a)), V(1.7, 1.15 + .74 * Math.cos(a), .74 * Math.sin(a))); }
+  caixa(AZ, .5, .3, .4, .95, 1.98, 0); caixa(BR, .3, .4, 1, -1, .35, 0); caixa(BR, 1, .4, 1, .95, .35, 0);
+};
+const frango = ({ corpo, linha, circulo, solido }) => {
+  corpo(BR, [[.92, 2.3], [.98, 2.52], [.76, 2.74], [.46, 2.66], [.3, 2.2], [0, 1.88], [-.5, 1.8], [-1, 2.4], [-1.35, 2.3], [-1.3, 1.7], [-1.05, 1.2], [-.5, .82], [.15, .76], [.65, 1], [.88, 1.45], [.8, 1.95]], .5, .7);
+  solido(extr([[.94, 2.32], [1.32, 2.36], [.98, 2.5]], .16), AM);
+  solido(extr([[.42, 2.66], [.36, 2.98], [.56, 2.86], [.66, 3.1], [.78, 2.88], [.95, 2.98], [.9, 2.62]], .1), AM);
+  for (const s of [1, -1]) {
+    linha(AZ, V(-.75, 1.5, s * .53), V(.3, 1.62, s * .53), V(.25, 1.2, s * .53), V(-.15, 1.02, s * .53), V(-.75, 1.5, s * .53)); linha(AZ, V(-.45, 1.4, s * .53), V(.1, 1.25, s * .53));
+    circulo(AZ, .06, (a, b) => V(.72 + a, 2.48 + b, s * .4), 6);
+    const x = -.1, z = s * .28; linha(AM, V(x, .82, z), V(x + .08, .06, z)); for (const d of [[.42, .16], [.46, -.02], [.36, -.2], [-.22, 0]]) linha(AM, V(x + .08, .06, z), V(x + .08 + d[0], .06, z + d[1]));
+  }
+  linha(AM, V(.92, 2.3, 0), V(.98, 2.05, 0), V(.84, 2.1, 0));
+};
+const porco = ({ corpo, caixa, linha, circulo, solido, cil }) => {
+  corpo(AM, [[1.72, 1.05], [1.8, 1.4], [1.5, 1.58], [1.3, 1.92], [.95, 2.06], [.4, 2.0], [-.4, 2.12], [-1.1, 2.0], [-1.5, 1.6], [-1.5, 1.05], [-1.15, .68], [.7, .62], [1.15, .82]], .68, .74);
+  cil(BR, .24, .24, .16, 1.84, 1.24, 0, 'x', 14); for (const z of [-.09, .09]) circulo(BR, .04, (a, b) => V(1.93, 1.24 + a, z + b), 6);
+  for (const s of [1, -1]) {
+    for (const x of [-1.05, .7]) { caixa(AM, .34, .62, .3, x, .4, s * .38); caixa(BR, .35, .12, .31, x, .1, s * .38); }
+    solido(extr([[.9, 1.95], [1.12, 2.45], [1.38, 1.85]], .08), AM, new T.Matrix4().makeTranslation(0, 0, s * .36)); circulo(BR, .05, (a, b) => V(1.36 + a, 1.6 + b, s * .42), 6);
+  }
+  linha(AM, ...Array.from({ length: 15 }, (_, i) => V(-1.5 - i * .035, 1.65 + .13 * Math.sin(i * .9), .13 * Math.cos(i * .9))));
+};
+
+// Ordem misturada de propósito: vizinhos nunca são do mesmo setor, nem na volta do último ao primeiro.
+// Ao mudar a ordem, mude também a lista #nomes do index.html.
+const lista = [geladeira, trator, camisa, paquimetro, frango, onibus, compressor, betoneira, cadeira, escapamento, refrigerador, porco, bomba, carro, injetora, lingotes, navio];
+const rot = [-.5, -.6, -.3, -.12, -.15, -.6, .4, -.45, .6, -.35, -.6, -.25, -.45, -.55, -.4, .6, -.45];
 const nomes = [...document.querySelectorAll('#nomes li')];
 
 function inicia() {
   const r = new T.WebGLRenderer({ canvas: cv, antialias: true, alpha: true, powerPreference: 'low-power' });
   r.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
   const cena = new T.Scene(), cam = new T.PerspectiveCamera(28, 2, .1, 80);
-  cena.fog = new T.Fog(0x03070d, 15, 34);
-  const PASSO = 5.4, VOLTA = PASSO * lista.length;
+  cena.fog = new T.Fog(0x03070d, 19, 42);
+  const PASSO = 5.6, VOLTA = PASSO * lista.length;
   const itens = lista.map((f, i) => {
     const g = new T.Group(), p = produto(f), disco = produto(({ circulo }) => { circulo(AZ, 1.95, (a, b) => V(a, .02, b), 6); });
     g.add(p, disco); g.p = p; cena.add(g); return g;
@@ -134,16 +255,16 @@ function inicia() {
   const grade = new T.LineSegments(new T.BufferGeometry().setFromPoints(pts), new T.LineBasicMaterial({ color: 0x0e5a78 }));
   const fixa = []; for (let z = -26; z <= 8; z += 1.35) fixa.push(V(-56, 0, z), V(56, 0, z));
   cena.add(grade, new T.LineSegments(new T.BufferGeometry().setFromPoints(fixa), grade.material));
-  cena.add(produto(({ linha }) => { for (const [z, c] of [[-2.5, AZ], [2.5, AM]]) linha(c, V(-30, .02, z), V(30, .02, z)); }));
+  cena.add(produto(({ linha }) => { for (const [z, c] of [[-2.5, AZ], [2.5, AM]]) linha(c, V(-45, .02, z), V(45, .02, z)); }));
 
-  let t = 1.1, antes = 0, visivel = true, pausado = matchMedia('(prefers-reduced-motion:reduce)').matches, L = 0, A = 0;
+  let t = Math.floor(Math.random() * lista.length) * PASSO / .62, antes = 0, visivel = true, pausado = matchMedia('(prefers-reduced-motion:reduce)').matches, L = 0, A = 0;
   const v = V(0, 0, 0);
   function desenha() {
     itens.forEach((g, i) => {
       const x = ((i * PASSO - t * .62) % VOLTA + VOLTA * 1.5) % VOLTA - VOLTA / 2;
-      g.position.x = x; g.visible = Math.abs(x) < 17;
-      g.p.rotation.y = rot[i] + Math.sin(t * .32 + i) * .55;
-      v.set(x, 0, 2.5).project(cam);
+      g.position.x = x; g.visible = Math.abs(x) < 26;
+      g.p.rotation.y = rot[i] + Math.sin(t * .32 + i) * .42;
+      v.set(x, 0, 0).project(cam);
       const px = (v.x + 1) / 2 * L, li = nomes[i];
       li.style.transform = `translate(${px.toFixed(1)}px,0) translateX(-50%)`;
       li.style.opacity = Math.max(0, Math.min(1, (L / 2 - Math.abs(px - L / 2)) / (L * .1) - .6));
@@ -154,7 +275,7 @@ function inicia() {
   function mede() {
     L = box.clientWidth; A = cv.clientHeight; if (!L || !A) return;
     r.setSize(L, A, false); cam.aspect = L / A;
-    cam.position.set(0, 3.3, 12.6); cam.lookAt(0, 1.2, 0); cam.updateProjectionMatrix(); cam.updateMatrixWorld();
+    cam.position.set(0, 4.2, 16.5); cam.lookAt(0, 1.15, 0); cam.updateProjectionMatrix(); cam.updateMatrixWorld();
     desenha();
   }
   function passo(agora) {

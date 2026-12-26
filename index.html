@@ -33,11 +33,11 @@ nav{display:flex;flex-wrap:wrap;gap:4px 26px}
 .top a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-weight:500}
 .top a:hover{color:var(--az);text-shadow:var(--glow)}
 .lang{margin-left:auto;display:flex}
-.lang button{font:600 16px "Exo 2",Arial,sans-serif;color:var(--ink);background:none;border:1px solid var(--az);min-width:52px;height:44px;cursor:pointer}
-.lang button{display:flex;align-items:center;gap:8px;padding:0 12px}.lang svg{width:25px;height:18px;outline:1px solid #ffffff50}
+.lang button{display:flex;align-items:center;gap:6px;min-width:44px;height:44px;padding:0 8px;font:500 14px "Exo 2",Arial,sans-serif;color:var(--soft);background:none;border:0;cursor:pointer}
+.lang svg{width:20px;height:14px;border-radius:2px;filter:saturate(.75);opacity:.55}
+.lang button:hover,.lang button[aria-pressed=true]{color:var(--ink)}.lang button:hover svg,.lang button[aria-pressed=true] svg{opacity:1}
+.lang button[aria-pressed=true] b{border-color:var(--az)}.lang b{font-weight:500;border-bottom:1.5px solid #0000;line-height:1.35}
 .logo{height:42px;width:auto;margin-right:4px;filter:drop-shadow(0 0 5px #27c8ffb0)}
-.lang button:last-child{border-left:0}
-.lang button[aria-pressed=true]{background:var(--az);color:#02121b;box-shadow:var(--glow)}
 .hero{display:grid;grid-template-columns:minmax(0,2.3fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;padding-block:clamp(14px,2.4vw,34px) 8px}
 .role{font-size:clamp(20px,2.3vw,25px);line-height:1.3;font-weight:600;margin-top:14px;color:var(--am)}
 .hero .txt{margin-top:16px;max-width:56ch;color:#cfe0e8}
@@ -92,13 +92,26 @@ main>section:nth-child(even)::before{background:var(--am);box-shadow:var(--glowy
 .jobs ul li{padding-left:3px;max-width:66ch}.jobs ul li::marker{color:var(--am)}
 
 .covid .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(26px,4vw,60px);align-items:center}
-.covid img{display:block;width:100%;height:auto;border:1.5px solid var(--az);box-shadow:var(--glow)}
+.quadro{position:relative;border:1.5px solid var(--az);box-shadow:var(--glow)}
+.trilho{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.trilho::-webkit-scrollbar{display:none}
+.trilho figure{flex:0 0 100%;margin:0;scroll-snap-align:start;scroll-snap-stop:always;background:#03070d}
+.trilho img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+.trilho figcaption{padding:10px 16px;font-size:15px;color:#cfe0e8}
+.quadro button{position:absolute;top:calc(50% - 44px);width:44px;height:48px;border:0;background:#03070db0;color:#fff;cursor:pointer;display:grid;place-items:center}
+.quadro button:hover{background:#03070d;color:var(--az)}#ant{left:0}#prox{right:0}
+.quadro button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2}
+.pontos{display:flex;justify-content:center;margin-top:6px}
+.pontos button{width:30px;height:32px;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+.pontos button::before{content:"";width:9px;height:9px;border-radius:50%;border:1.5px solid var(--az)}
+.pontos button[aria-current=true]::before{background:var(--am);border-color:var(--am);box-shadow:var(--glowy)}
 .covid p{margin-top:14px;color:#cfe0e8;max-width:56ch}
 
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px clamp(28px,5vw,72px)}
 dl{margin:24px 0 0}dt{font-weight:600;border-top:1px solid var(--line);padding-top:12px}dd{margin:2px 0 14px;color:var(--soft)}
-.contact .in{display:flex;flex-wrap:wrap;gap:24px 60px;align-items:center;justify-content:space-between}
-.contact p{font-size:clamp(19px,2.4vw,25px);font-weight:600;line-height:1.75;overflow-wrap:anywhere}
+section.contact{padding-block:20px}
+.contact .in{display:flex;flex-wrap:wrap;gap:4px 34px;align-items:center}
+.contact h2{font-size:20px;margin-right:auto}
+.contact a,.contact span.loc{display:inline-flex;align-items:center;min-height:44px;font-weight:600;overflow-wrap:anywhere}
 .contact a{text-decoration-color:var(--am)}.contact a:hover{color:var(--am)}
 footer{padding-block:22px;font-size:15px;color:var(--soft);border-top:1px solid var(--line)}
 @media(max-width:900px){.res,.covid .in{grid-template-columns:minmax(0,1fr)}.cases{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -107,8 +120,9 @@ footer{padding-block:22px;font-size:15px;color:var(--soft);border-top:1px solid 
 nav{order:3;width:100%;justify-content:space-between;gap:4px}.top a{font-size:clamp(14px,4.2vw,16px)}
 .cases,.two{grid-template-columns:minmax(0,1fr)}.jobs>li{grid-template-columns:minmax(0,1fr)}
 .row{grid-template-columns:112px minmax(0,1fr);gap:8px;font-size:16px}}
+@media(max-width:620px){.contact .in{gap:0 20px}.contact h2{order:-2}.contact span.loc{order:-1}.contact a{width:100%}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-@media print{:root{--bg:#fff;--ink:#111;--soft:#444;--pan:#fff;--line:#bbb;--az:#00638a;--am:#7a6100;--glow:none;--glowy:none}*{text-shadow:none!important;box-shadow:none!important}.top,#cena,.act,.covid img{display:none!important}header,.cases li{background:none}.role,.hero .txt,.cases p,.covid p{color:#222}}
+@media print{:root{--bg:#fff;--ink:#111;--soft:#444;--pan:#fff;--line:#bbb;--az:#00638a;--am:#7a6100;--glow:none;--glowy:none}*{text-shadow:none!important;box-shadow:none!important}.top,#cena,.act,.car{display:none!important}header,.cases li{background:none}.role,.hero .txt,.cases p,.covid p{color:#222}}
 </style>
 </head>
 <body>
@@ -121,7 +135,7 @@ nav{order:3;width:100%;justify-content:space-between;gap:4px}.top a{font-size:cl
 <a href="#education"><span lang="pt">Formação</span><span lang="en">Education</span></a>
 <a href="#contact"><span lang="pt">Contato</span><span lang="en">Contact</span></a>
 </nav>
-<div class="lang" role="group" aria-label="Idioma / Language"><button id="b-pt" aria-label="Português"><svg viewBox="0 0 28 20" aria-hidden="true"><path fill="#009c3b" d="M0 0h28v20H0z"/><path fill="#ffdf00" d="M14 2l11.5 8L14 18 2.500 10z"/><circle cx="14" cy="10" r="4.600" fill="#002776"/><path d="M9.700 8.900q4.600-.6 8.500 2.700" stroke="#fff" stroke-width="1" fill="none"/></svg>PT</button><button id="b-en" aria-label="English"><svg viewBox="0 0 28 20" aria-hidden="true"><path fill="#fff" d="M0 0h28v20H0z"/><path stroke="#b22234" stroke-width="1.540" d="M0 .77h28M0 3.850h28M0 6.920h28M0 10h28M0 13.080h28M0 16.150h28M0 19.230h28"/><path fill="#3c3b6e" d="M0 0h12v10.770H0z"/><path stroke="#fff" stroke-width="1.100" stroke-linecap="round" stroke-dasharray="0 2.400" d="M1.300 2h10M2.500 4.200h8M1.300 6.400h10M2.500 8.600h8"/></svg>EN</button></div>
+<div class="lang" role="group" aria-label="Idioma / Language"><button id="b-pt" aria-label="Português"><svg viewBox="0 0 28 20" aria-hidden="true"><path fill="#009c3b" d="M0 0h28v20H0z"/><path fill="#ffdf00" d="M14 2l11.5 8L14 18 2.500 10z"/><circle cx="14" cy="10" r="4.600" fill="#002776"/><path d="M9.700 8.900q4.600-.6 8.500 2.700" stroke="#fff" stroke-width="1" fill="none"/></svg><b>PT</b></button><button id="b-en" aria-label="English"><svg viewBox="0 0 28 20" aria-hidden="true"><path fill="#fff" d="M0 0h28v20H0z"/><path stroke="#b22234" stroke-width="1.540" d="M0 .77h28M0 3.850h28M0 6.920h28M0 10h28M0 13.080h28M0 16.150h28M0 19.230h28"/><path fill="#3c3b6e" d="M0 0h12v10.770H0z"/><path stroke="#fff" stroke-width="1.100" stroke-linecap="round" stroke-dasharray="0 2.400" d="M1.300 2h10M2.500 4.200h8M1.300 6.400h10M2.500 8.600h8"/></svg><b>EN</b></button></div>
 </div>
 <div class="in hero">
 <div>
@@ -145,8 +159,8 @@ nav{order:3;width:100%;justify-content:space-between;gap:4px}.top a{font-size:cl
 <li><span lang="pt">Compressor</span><span lang="en">Compressor</span></li>
 <li><span lang="pt">Betoneira</span><span lang="en">Concrete mixer</span></li>
 <li><span lang="pt">Móveis</span><span lang="en">Furniture</span></li>
-<li><span lang="pt">Escapamento</span><span lang="en">Exhaust system</span></li>
-<li><span lang="pt">Refrigerador</span><span lang="en">Two-door fridge</span></li>
+<li><span lang="pt">Peças automotivas</span><span lang="en">Automotive parts</span></li>
+<li><span lang="pt">Lavadora</span><span lang="en">Washing machine</span></li>
 <li><span lang="pt">Suíno</span><span lang="en">Pork</span></li>
 <li><span lang="pt">Bomba hidráulica</span><span lang="en">Hydraulic pump</span></li>
 <li><span lang="pt">Automóvel</span><span lang="en">Automobile</span></li>
@@ -181,7 +195,21 @@ nav{order:3;width:100%;justify-content:space-between;gap:4px}.top a{font-size:cl
 <div><h2><span lang="pt">Mais de 50 respiradores devolvidos a hospitais na pandemia</span><span lang="en">More than 50 ventilators returned to hospitals during COVID-19</span></h2>
 <p><span lang="pt">Liderei e executei a manutenção e coordenei os parceiros, em trabalho voluntário e gratuito para hospitais de Santa Catarina. Participaram empresas como BMW, GM, Whirlpool e Nidec.</span><span lang="en">I led and carried out the repairs and coordinated the partners, as volunteer work at no cost to hospitals in Santa Catarina. Companies taking part included BMW, GM, Whirlpool and Nidec.</span></p>
 <p><span lang="pt">O projeto recebeu moção estadual e municipal.</span><span lang="en">The project received formal commendations at state and city level.</span></p></div>
-<img src="img/respiradores.jpg" width="1400" height="820" alt="Equipe do projeto de manutenção de respiradores / Ventilator repair project team">
+<div class="car" role="group" aria-roledescription="carousel" aria-label="Fotos do projeto / Project photos">
+<div class="quadro"><div class="trilho" id="trilho" tabindex="0">
+<figure id="foto-1"><img src="img/respiradores-1.jpg" width="1200" height="800" loading="lazy" alt=""><figcaption><span lang="pt">Faixa da entrega de 50 ventiladores e acessórios</span><span lang="en">Banner marking 50 ventilators and accessories delivered</span></figcaption></figure>
+<figure id="foto-2"><img src="img/respiradores-2.jpg" width="1200" height="800" loading="lazy" alt=""><figcaption><span lang="pt">Equipe do projeto</span><span lang="en">Project team</span></figcaption></figure>
+<figure id="foto-3"><img src="img/respiradores-3.jpg" width="1200" height="800" loading="lazy" alt=""><figcaption><span lang="pt">Equipe com um respirador recuperado</span><span lang="en">Team with a repaired ventilator</span></figcaption></figure>
+<figure id="foto-4"><img src="img/respiradores-4.jpg" width="1200" height="800" loading="lazy" alt=""><figcaption><span lang="pt">Equipamentos embalados para a entrega</span><span lang="en">Equipment packed for delivery</span></figcaption></figure>
+<figure id="foto-5"><img src="img/respiradores-5.jpg" width="1200" height="800" loading="lazy" alt=""><figcaption><span lang="pt">Entrega com a Defesa Civil de Santa Catarina</span><span lang="en">Handover with Santa Catarina Civil Defense</span></figcaption></figure>
+<figure id="foto-6"><img src="img/respiradores-6.jpg" width="1200" height="800" loading="lazy" alt=""><figcaption><span lang="pt">No aeroporto, com a Defesa Civil</span><span lang="en">At the airport, with Civil Defense</span></figcaption></figure>
+<figure id="foto-7"><img src="img/respiradores-7.jpg" width="1200" height="800" loading="lazy" alt=""><figcaption><span lang="pt">Carregamento com a Defesa Civil de Joinville</span><span lang="en">Loading with Joinville Civil Defense</span></figcaption></figure>
+<figure id="foto-8"><img src="img/respiradores-8.jpg" width="1200" height="800" loading="lazy" alt=""><figcaption><span lang="pt">Equipe e parceiros na oficina</span><span lang="en">Team and partners in the workshop</span></figcaption></figure>
+</div>
+<button id="ant" aria-label="Foto anterior / Previous photo"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M11 2 5 8l6 6"/></svg></button>
+<button id="prox" aria-label="Próxima foto / Next photo"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m5 2 6 6-6 6"/></svg></button></div>
+<div class="pontos" id="pontos"></div>
+</div>
 </div></section>
 
 <section id="education"><div class="in two">
@@ -191,7 +219,9 @@ nav{order:3;width:100%;justify-content:space-between;gap:4px}.top a{font-size:cl
 
 <section class="contact" id="contact"><div class="in">
 <h2><span lang="pt">Contato</span><span lang="en">Contact</span></h2>
-<p><a href="mailto:kleber@markideng.com">kleber@markideng.com</a><br><a href="https://www.linkedin.com/in/markideng/">linkedin.com/in/markideng</a><br>Joinville, SC, <span lang="pt">Brasil</span><span lang="en">Brazil</span></p>
+<a href="mailto:kleber@markideng.com">kleber@markideng.com</a>
+<a href="https://www.linkedin.com/in/markideng/">linkedin.com/in/markideng</a>
+<span class="loc">Joinville, SC,&nbsp;<span lang="pt">Brasil</span><span lang="en">Brazil</span></span>
 </div></section>
 </main>
 <footer><div class="in">© 2026 Kleber da Silveira</div></footer>
@@ -270,6 +300,16 @@ $('sk').innerHTML=dl([
 ['Software','Creo (Pro/E), NX, CATIA, Moldflow, FlexSim, Power BI, Looker Studio'],
 [t('Idiomas','Languages'),t('Português nativo, inglês avançado, espanhol intermediário','Native Portuguese, advanced English, intermediate Spanish')]]);
 
+
+// Carrossel: rolagem nativa (dedo, teclado), com setas e pontos; dá a volta no fim.
+const tr=$('trilho'),fs=[...tr.children];let foto=0;
+$('pontos').innerHTML=fs.map((_,i)=>`<button aria-label="Foto ${i+1} / Photo ${i+1}"></button>`).join('');
+const pt=[...$('pontos').children],marca=()=>pt.forEach((b,i)=>b.setAttribute('aria-current',i===foto));
+const vai=i=>{foto=(i+fs.length)%fs.length;marca();tr.scrollTo({left:foto*tr.clientWidth,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+$('ant').onclick=()=>vai(foto-1);$('prox').onclick=()=>vai(foto+1);pt.forEach((b,i)=>b.onclick=()=>vai(i));
+tr.onkeydown=e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();vai(foto+d)}};
+let parou;tr.addEventListener('scroll',()=>{clearTimeout(parou);parou=setTimeout(()=>{foto=Math.round(tr.scrollLeft/tr.clientWidth);marca()},90)});
+marca();
 
 const set=l=>{root.dataset.l=l;root.lang=l==='pt'?'pt-BR':'en';for(const k of['pt','en'])$('b-'+k).setAttribute('aria-pressed',k===l)};
 const save=l=>{set(l);try{localStorage.setItem('lang',l)}catch{}};

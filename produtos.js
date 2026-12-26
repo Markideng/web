@@ -71,18 +71,16 @@ const geladeira = ({ caixa, linha }) => {
   caixa(BR, .07, .5, .09, -.56, 2.68, .71); caixa(BR, .07, .95, .09, -.56, 1.7, .71);
   linha(BR, V(.2, 2.95, z), V(.55, 2.95, z));
 };
-// Refrigerador de duas portas, com a porta direita aberta e as prateleiras à vista.
-const refrigerador = ({ caixa, linha, solido }) => {
-  const w = 1.9, h = 3.1, d = 1.2;
-  solido(new T.BoxGeometry(w, .08, d), BR, new T.Matrix4().makeTranslation(0, h + .1, 0));
-  solido(new T.BoxGeometry(w, .08, d), BR, new T.Matrix4().makeTranslation(0, .14, 0));
-  for (const x of [-w / 2 + .04, w / 2 - .04]) solido(new T.BoxGeometry(.08, h, d), BR, new T.Matrix4().makeTranslation(x, h / 2 + .1, 0));
-  caixa(BR, w, h, .06, 0, h / 2 + .1, -d / 2);
-  for (const y of [.8, 1.45, 2.1, 2.7]) caixa(AZ, w / 2 - .1, .04, d - .25, w / 4 - .02, y, -.05);
-  caixa(BR, w / 2, h, .12, -w / 4, h / 2 + .1, d / 2 + .06);
-  caixa(AM, .06, 1.3, .08, -.12, 1.8, d / 2 + .18);
-  const m = new T.Matrix4().makeTranslation(w / 2, h / 2 + .1, d / 2).multiply(new T.Matrix4().makeRotationY(1.75)).multiply(new T.Matrix4().makeTranslation(-w / 4, 0, .06));
-  solido(new T.BoxGeometry(w / 2, h, .12), BR, m);
+const lavadora = ({ caixa, linha, circulo, cil }) => {
+  caixa(BR, 1.9, 2.5, 1.6, 0, 1.38, 0);
+  const z = .81;
+  linha(BR, V(-.95, 2.15, z), V(.95, 2.15, z));
+  linha(AZ, V(-.8, 2.27, z), V(-.25, 2.27, z), V(-.25, 2.5, z), V(-.8, 2.5, z), V(-.8, 2.27, z));
+  circulo(AM, .13, (a, b) => V(.12 + a, 2.38 + b, z), 14); linha(AM, V(.12, 2.38, z), V(.12, 2.51, z));
+  for (const x of [.45, .62, .79]) circulo(AZ, .045, (a, b) => V(x + a, 2.38 + b, z), 6);
+  cil(AZ, .72, .72, .12, 0, 1.22, .84, 'z', 30, false); circulo(BR, .52, (a, b) => V(a, 1.22 + b, .91), 26);
+  linha(AZ, ...Array.from({ length: 13 }, (_, i) => V(-.5 + i / 12, 1.12 + .07 * Math.sin(i * 1.05), .91)));
+  linha(BR, V(.6, 1.4, .92), V(.66, 1.22, .92), V(.6, 1.04, .92)); caixa(BR, .4, .16, .02, -.6, .32, z);
 };
 const carro = ({ solido, linha, circulo }) => {
   const arco = (cx, r) => Array.from({ length: 9 }, (_, i) => { const a = Math.PI * (1 - i / 8); return [cx + r * Math.cos(a), .42 + r * Math.sin(a)]; });
@@ -103,17 +101,24 @@ const carro = ({ solido, linha, circulo }) => {
     }
   }
 };
-const navio = ({ solido, caixa, linha }) => {
-  const casco = new T.ExtrudeGeometry(forma([[-2.7, -.62], [1.7, -.62], [2.4, -.36], [2.95, 0], [2.4, .36], [1.7, .62], [-2.7, .62]]), { depth: .95, bevelEnabled: false }).rotateX(-Math.PI / 2).translate(0, .1, 0);
-  const p = casco.attributes.position;
-  for (let i = 0; i < p.count; i++) if (p.getY(i) < .5) { p.setZ(i, p.getZ(i) * .68); p.setX(i, p.getX(i) * .86); }
-  solido(casco, BR);
-  const cores = [AZ, AM, AZ, AZ, AM];
-  for (let i = 0; i < 5; i++) for (let k = 0; k < [2, 3, 3, 2, 1][i]; k++) caixa(cores[(i + k) % 5], .66, .36, 1.02, -1.12 + i * .74, 1.24 + k * .37, 0);
-  caixa(BR, .55, 1.5, 1.05, -2.1, 1.8, 0);
-  linha(BR, V(-1.81, 2.3, -.5), V(-1.81, 2.3, .5)); linha(BR, V(-1.81, 2.1, -.5), V(-1.81, 2.1, .5));
-  caixa(AM, .28, .5, .4, -2.45, 2.75, 0);
-  linha(BR, V(-1.95, 2.55, 0), V(-1.95, 3.1, 0));
+// Guindaste de cais STS (ship-to-shore) descarregando um navio, com pilha de contêineres no pátio.
+const porto = ({ solido, caixa, linha }) => {
+  caixa(AZ, 3, .16, 2.6, -1.15, .1, 0);
+  for (const z of [-.62, .62]) {
+    for (const x of [-1.7, .1]) caixa(AM, .14, 2.45, .14, x, 1.4, z);
+    caixa(AM, 1.94, .12, .12, -.8, 1.15, z); caixa(AM, .13, 1.35, .13, .1, 3.2, z * .55);
+    linha(AM, V(-1.7, 1.2, z), V(.1, 2.55, z));
+    linha(BR, V(.1, 3.85, z * .55), V(2.75, 2.8, z * .4)); linha(BR, V(.1, 3.85, z * .55), V(1.5, 2.8, z * .4)); linha(BR, V(.1, 3.85, z * .55), V(-2.3, 2.8, z * .4));
+    caixa(AM, 5.3, .16, .1, .2, 2.7, z * .42);
+  }
+  caixa(AM, .13, .13, 1.36, -1.7, 2.55, 0); caixa(AM, .13, .13, 1.36, .1, 2.55, 0); caixa(AM, .13, .13, .8, .1, 3.85, 0); caixa(AM, .1, .16, .62, 2.8, 2.7, 0);
+  caixa(BR, .8, .42, .7, -1.5, 3.02, 0);
+  caixa(BR, .36, .16, .6, 1.6, 2.55, 0);
+  for (const x of [1.45, 1.75]) for (const z of [-.3, .3]) linha(BR, V(x, 2.47, z), V(x, 2.02, z));
+  caixa(AZ, .5, .42, 1.1, 1.6, 1.8, 0);
+  solido(extr([[.75, 1.05], [.95, .1], [2.45, .1], [2.65, 1.05]], 2.5), BR);
+  for (const x of [1.15, 1.7, 2.25]) for (const z of [-.62, .62]) caixa(x === 1.7 ? AM : AZ, .48, .34, 1.1, x, 1.23, z);
+  for (const [x, y, z, c] of [[-1.15, .36, 0, AZ], [-.6, .36, 0, BR], [-1.15, .7, 0, AM]]) caixa(c, .5, .34, 1, x, y, z);
 };
 const lingotes = ({ solido }) => {
   const um = (x, y, z, giro) => solido(extr([[-.36, 0], [.36, 0], [.25, .4], [-.25, .4]], 2.5), y > 1 ? BR : giro ? AZ : BR, new T.Matrix4().makeTranslation(x, y, z).multiply(new T.Matrix4().makeRotationY(giro ? Math.PI / 2 : 0)));
@@ -170,13 +175,20 @@ const onibus = ({ caixa, linha, roda }) => {
   for (const x of [2.46, -2.46]) linha(BR, V(x, 1.3, -.62), V(x, 1.3, .62), V(x, 2.1, .62), V(x, 2.1, -.62), V(x, 1.3, -.62));
   for (const z of [-.5, .5]) linha(BR, V(2.47, .8, z - .14), V(2.47, .8, z + .14));
 };
-const escapamento = ({ cil, tubo }) => {
-  tubo(AZ, [V(-2.6, 2.1, 0), V(-2.2, 2.05, 0), V(-1.75, 1.5, 0), V(-1.3, 1.25, 0)], .17);
-  cil(BR, .42, .42, .1, -2.62, 2.1, 0, 'x', 6);
-  cil(AM, .2, .36, .25, -1.2, 1.25, 0, 'x'); cil(AM, .36, .36, .75, -.7, 1.25, 0, 'x'); cil(AM, .36, .2, .25, -.2, 1.25, 0, 'x');
-  tubo(AZ, [V(-.1, 1.25, 0), V(.2, 1.25, 0), V(.45, 1.05, 0), V(.7, 1.05, 0)], .17);
-  cil(BR, .62, .62, 1.5, 1.4, 1.05, 0, 'x', 24); cil(BR, .63, .63, .1, .95, 1.05, 0, 'x', 24); cil(BR, .63, .63, .1, 1.85, 1.05, 0, 'x', 24);
-  tubo(AZ, [V(2.1, 1.2, .2), V(2.35, 1.2, .2), V(2.6, 1.15, .2)], .15); tubo(AZ, [V(2.1, 1.2, -.25), V(2.35, 1.2, -.25), V(2.6, 1.15, -.25)], .15);
+const motor = ({ caixa, cil, tubo, circulo, linha, solido }) => {
+  caixa(AZ, 2.5, 1.05, 1, 0, 1.25, 0); caixa(BR, 2.5, .42, .9, 0, 1.99, 0); caixa(AM, 2.35, .26, .62, 0, 2.33, 0);
+  solido(extr([[-1.2, .72], [1.2, .72], [1.05, .32], [-.4, .32], [-.6, .5], [-1.2, .5]], .8), BR);
+  for (let i = 0; i < 4; i++) {
+    const x = -.9 + i * .6;
+    tubo(AZ, [V(x, 2.02, .45), V(x, 2.15, .8), V(x, 1.85, 1.02), V(x, 1.5, .98)], .11);
+    circulo(BR, .1, (a, b) => V(x + a, 2.47, b), 8); linha(BR, V(x, 2.47, 0), V(x + .12, 2.68, 0));
+    linha(AZ, V(x - .2, .85, .51), V(x - .2, 1.6, .51), V(x + .2, 1.6, .51), V(x + .2, .85, .51), V(x - .2, .85, .51));
+  }
+  cil(AZ, .17, .17, 2.3, 0, 1.45, .98, 'x', 12);
+  const f = 1.38;
+  for (const [y, z, q] of [[.95, 0, .36], [1.95, .22, .27], [1.65, -.52, .22]]) { cil(AM, q, q, .16, f, y, z, 'x', 20); circulo(AM, q * .45, (a, b) => V(f + .09, y + a, z + b), 10); }
+  linha(BR, V(f, .85, .35), V(f, 1.93, .49)); linha(BR, V(f, 2.21, .16), V(f, 1.86, -.6)); linha(BR, V(f, 1.55, -.72), V(f, .82, -.34));
+  cil(BR, .62, .62, .14, -1.35, 1.1, 0, 'x', 24); cil(BR, .16, .16, .4, .5, 2.6, 0, 'y', 10);
 };
 const cadeira = ({ caixa }) => {
   caixa(AZ, 1.4, .14, 1.35, 0, 1.3, 0);
@@ -235,8 +247,8 @@ const porco = ({ corpo, caixa, linha, circulo, solido, cil }) => {
 
 // Ordem misturada de propósito: vizinhos nunca são do mesmo setor, nem na volta do último ao primeiro.
 // Ao mudar a ordem, mude também a lista #nomes do index.html.
-const lista = [geladeira, trator, camisa, paquimetro, frango, onibus, compressor, betoneira, cadeira, escapamento, refrigerador, porco, bomba, carro, injetora, lingotes, navio];
-const rot = [-.5, -.6, -.3, -.12, -.15, -.6, .4, -.45, .6, -.35, -.6, -.25, -.45, -.55, -.4, .6, -.45];
+const lista = [geladeira, trator, camisa, paquimetro, frango, onibus, compressor, betoneira, cadeira, motor, lavadora, porco, bomba, carro, injetora, lingotes, porto];
+const rot = [-.5, -.6, -.3, -.12, -.15, -.6, .4, -.45, .6, -.6, -.45, -.25, -.45, -.55, -.4, .6, -.35];
 const nomes = [...document.querySelectorAll('#nomes li')];
 
 function inicia() {

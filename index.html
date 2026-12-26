@@ -4,94 +4,107 @@
 <meta charset="utf-8">
 <title>Kleber da Silveira</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#03070d">
 <meta name="robots" content="noindex,nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;500;600&family=Michroma&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0a1a1e);--ink:light-dark(#12211f,#e9f1f1);--soft:light-dark(#4b5b5c,#a9bcbe);--pet:#0d4650;--key:light-dark(#0d4650,#8fd3dd);--line:light-dark(#d5dcdc,#26434a);--acc:#ff6b2c;--steel:light-dark(#eef1f0,#10272d)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:dark;--bg:#03070d;--ink:#eef8fc;--soft:#a3bac6;--az:#27c8ff;--am:#ffd21f;--line:#14394c;--pan:#06121c;--glow:0 0 6px #27c8ffb0,0 0 22px #27c8ff55;--glowy:0 0 6px #ffd21fa0,0 0 22px #ffd21f45;--tit:Michroma,"Segoe UI",Arial,sans-serif}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:16px}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Barlow,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+html{scroll-behavior:smooth;scroll-padding-top:16px;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Exo 2","Segoe UI",Arial,sans-serif;overflow-x:clip}
 :root[data-l=pt] [lang=en],:root[data-l=en] [lang=pt]{display:none}
 .in{width:min(1160px,100% - 40px);margin-inline:auto}
-section{padding-block:clamp(44px,6vw,84px)}
+section{padding-block:clamp(48px,6vw,88px);position:relative}
 h1,h2,h3,p,ul{margin:0}ul{padding:0;list-style:none}
-h1,h2{text-wrap:balance}
-h1{font-size:clamp(38px,6vw,64px);line-height:1;font-weight:700;letter-spacing:-.02em}
-h2{font-size:clamp(28px,3.6vw,40px);line-height:1.08;font-weight:700;letter-spacing:-.01em;max-width:22ch}
-h3{font-size:20px;line-height:1.25;font-weight:600}
+h1,h2{font-family:var(--tit);font-weight:400;text-wrap:balance;overflow-wrap:break-word}
+h1{font-size:clamp(28px,4.3vw,50px);line-height:1.15;text-shadow:0 0 18px #27c8ff70}
+h2{font-size:clamp(21px,2.7vw,31px);line-height:1.3;max-width:26ch}
+h3{font-size:20px;line-height:1.3;font-weight:600}
 a{color:inherit;text-underline-offset:4px}
-:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
-.lead{color:var(--soft);max-width:62ch;margin-top:14px}
+:focus-visible{outline:3px solid var(--am);outline-offset:3px}
+.lead{color:var(--soft);max-width:62ch;margin-top:16px}
 
-header{background:var(--pet);color:#fff;overflow:hidden}
+header{overflow:hidden;background:radial-gradient(60% 46% at 74% 34%,#0a3247 0,#03070d00 100%)}
 .top{display:flex;flex-wrap:wrap;gap:4px 22px;align-items:center;padding-block:12px}
+nav{display:flex;flex-wrap:wrap;gap:4px 26px}
 .top a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-weight:500}
-.top a:hover{text-decoration:underline}
+.top a:hover{color:var(--az);text-shadow:var(--glow)}
 .lang{margin-left:auto;display:flex}
-.lang button{font:600 16px Barlow,Arial,sans-serif;color:#fff;background:none;border:1px solid #5d8a92;min-width:52px;height:44px;cursor:pointer}
-.lang button:first-child{border-radius:6px 0 0 6px}.lang button:last-child{border-radius:0 6px 6px 0;border-left:0}
-.lang button[aria-pressed=true]{background:#fff;color:var(--pet)}
-.hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:24px;align-items:end}
-.hero>div{padding-block:clamp(20px,4vw,52px) clamp(28px,4vw,56px)}
-.role{font-size:clamp(20px,2.4vw,26px);line-height:1.25;font-weight:500;margin-top:14px}
-.hero .txt{margin-top:18px;max-width:54ch;color:#dbe9ea}
-.act{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
-.act a{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:6px;font-weight:600;text-decoration:none;border:1px solid #7fa4aa}
-.act a:first-child{background:var(--acc);border-color:var(--acc);color:#1b0a02}
-.hero img{display:block;width:min(100%,400px);margin-inline:auto;margin-bottom:calc(clamp(150px,19vw,250px)*-.3)}
-.plant{display:block;width:100%;height:clamp(150px,19vw,250px);position:relative}
+.lang button{font:600 16px "Exo 2",Arial,sans-serif;color:var(--ink);background:none;border:1px solid var(--az);min-width:52px;height:44px;cursor:pointer}
+.lang button:last-child{border-left:0}
+.lang button[aria-pressed=true]{background:var(--az);color:#02121b;box-shadow:var(--glow)}
+.hero{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;padding-block:clamp(14px,2.4vw,34px) 8px}
+.role{font-size:clamp(20px,2.3vw,25px);line-height:1.3;font-weight:600;margin-top:14px;color:var(--am)}
+.hero .txt{margin-top:16px;max-width:56ch;color:#cfe0e8}
+.act{display:flex;flex-wrap:wrap;gap:14px;margin-top:26px}
+.act a{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;font-weight:600;text-decoration:none;border:1.5px solid var(--az);box-shadow:var(--glow),inset 0 0 14px #27c8ff30}
+.act a:first-child{background:var(--am);border-color:var(--am);color:#1a1400;box-shadow:var(--glowy)}
+.hex{position:relative;width:min(100%,340px);aspect-ratio:.866;margin-inline:auto}
+.hex img{position:absolute;inset:4.5%;width:91%;height:91%;object-fit:cover;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.hex svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:none;stroke-linejoin:miter}
 
+#cena{position:relative}
+#c3d{display:none;width:100%;height:clamp(270px,31vw,430px);-webkit-mask:linear-gradient(90deg,#0000,#000 9%,#000 91%,#0000);mask:linear-gradient(90deg,#0000,#000 9%,#000 91%,#0000)}
+.viva #c3d{display:block}
+#nomes{display:flex;flex-wrap:wrap;gap:6px 22px;justify-content:center;padding:26px 20px;font-weight:500;color:#d6e8f0}
+.viva #nomes{display:block;position:absolute;inset:auto 0 12px;height:26px;padding:0;overflow:hidden;pointer-events:none}
+.viva #nomes li{position:absolute;left:0;top:0;white-space:nowrap;font-size:15px;opacity:0}
+#pausa{position:absolute;right:max(20px,calc(50% - 580px));top:4px;width:44px;height:44px;border:1px solid var(--line);background:#03070dc0;color:var(--ink);cursor:pointer;display:grid;place-items:center}
+#pausa[hidden]{display:none}#pausa svg{width:16px;height:16px;fill:currentColor}
+#pausa[aria-pressed=true] .pa,#pausa[aria-pressed=false] .to{display:none}
+
+main>section{border-top:1px solid var(--line)}
+main>section::before{content:"";position:absolute;top:-2px;left:max(20px,calc(50% - 580px));width:clamp(90px,16vw,210px);height:3px;background:var(--az);box-shadow:var(--glow)}
+main>section:nth-child(even)::before{background:var(--am);box-shadow:var(--glowy)}
 .res{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:clamp(28px,5vw,72px);margin-top:36px;align-items:center}
-.big{font-size:clamp(76px,11vw,132px);line-height:.9;font-weight:700;color:var(--key);letter-spacing:-.04em}
-.big+p{margin-top:12px;max-width:30ch}
+.pc{font:500 1.08em/1 "Exo 2",Arial,sans-serif}
+.big{font:500 clamp(76px,10.5vw,126px)/1 "Exo 2",Arial,sans-serif;color:var(--am);text-shadow:0 0 26px #ffd21f60;letter-spacing:-.04em}
+.big+p{margin-top:14px;max-width:30ch}
 .big~p+p{margin-top:12px;color:var(--soft);max-width:38ch}
-.row{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;align-items:center;border-top:1px solid var(--line);min-height:56px;line-height:1.25}
+.row{display:grid;grid-template-columns:160px minmax(0,1fr);gap:14px;align-items:center;border-top:1px solid var(--line);min-height:56px;line-height:1.25}
 .row small{display:block;font-size:14px;color:var(--soft)}
 .dots{position:relative;height:40px;margin-inline:8px}
-.dots i{position:absolute;top:13px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--key);opacity:.62}
-.dots b{position:absolute;top:4px;bottom:4px;width:4px;margin-left:-2px;background:var(--acc)}
+.dots i{position:absolute;top:13px;width:14px;height:14px;margin-left:-7px;border-radius:50%;border:2px solid var(--az);background:#27c8ff50;box-shadow:0 0 9px #27c8ff90}
+.dots b{position:absolute;top:4px;bottom:4px;width:3px;margin-left:-1.5px;background:var(--am);box-shadow:var(--glowy)}
 .axis .dots{height:24px;font-size:14px;color:var(--soft)}
 .axis span{position:absolute;transform:translateX(-50%)}
 .axis.row{min-height:34px}
 .key{font-size:15px;color:var(--soft);margin-top:4px}
-.key i{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--key);opacity:.62;margin-right:5px}
-.key b{display:inline-block;width:4px;height:15px;background:var(--acc);margin:0 6px 0 14px;vertical-align:-2px}
+.key i{display:inline-block;width:12px;height:12px;border-radius:50%;border:2px solid var(--az);background:#27c8ff50;margin-right:6px;vertical-align:-1px}
+.key b{display:inline-block;width:3px;height:15px;background:var(--am);margin:0 7px 0 14px;vertical-align:-2px}
 
-.steel{background:var(--steel)}
-.cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px clamp(24px,4vw,52px);margin-top:36px}
-.cases li{border-top:3px solid var(--key);padding-top:14px}
-.cases strong{display:block;font-size:clamp(34px,3.4vw,44px);line-height:1;font-weight:700;color:var(--key);margin-bottom:12px}
-.cases p{margin-top:6px}
+.steel,.covid{background:var(--pan)}
+.cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:34px}
+.cases li{border:1px solid #1c5570;padding:22px 20px;background:linear-gradient(160deg,#0a2231,#050e17 60%)}
+.cases strong{display:block;font:600 clamp(32px,3.2vw,40px)/1.1 "Exo 2",Arial,sans-serif;color:var(--az);text-shadow:0 0 16px #27c8ff80;margin-bottom:14px}
+.cases p{margin-top:6px;color:#c3d5de}
 
 .jobs{margin-top:30px}
-.jobs>li{display:grid;grid-template-columns:190px minmax(0,1fr);gap:4px 32px;padding-block:24px;border-top:1px solid var(--line)}
-.when{color:var(--soft);font-weight:500}
+.jobs>li{display:grid;grid-template-columns:200px minmax(0,1fr);gap:4px 32px;padding-block:24px;border-top:1px solid var(--line)}
+.when{color:var(--az);font-weight:500}
 .jobs h3+p{color:var(--soft)}
 .jobs ul{margin-top:8px;list-style:disc;padding-left:20px}
-.jobs ul li{padding-left:3px;max-width:66ch}
+.jobs ul li{padding-left:3px;max-width:66ch}.jobs ul li::marker{color:var(--am)}
 
-.covid{background:var(--pet);color:#fff}
 .covid .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(26px,4vw,60px);align-items:center}
-.covid img{display:block;width:100%;height:auto;border-radius:6px}
-.covid p{margin-top:14px;color:#dbe9ea;max-width:56ch}
+.covid img{display:block;width:100%;height:auto;border:1.5px solid var(--az);box-shadow:var(--glow)}
+.covid p{margin-top:14px;color:#cfe0e8;max-width:56ch}
 
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px clamp(28px,5vw,72px)}
 dl{margin:24px 0 0}dt{font-weight:600;border-top:1px solid var(--line);padding-top:12px}dd{margin:2px 0 14px;color:var(--soft)}
-.contact{background:var(--acc);color:#1b0a02}
-.contact .in{display:flex;flex-wrap:wrap;gap:24px 60px;align-items:end;justify-content:space-between}
-.contact p{font-size:clamp(19px,2.4vw,24px);font-weight:600;line-height:1.7;overflow-wrap:anywhere}
-footer{padding-block:22px;font-size:15px;color:var(--soft)}
-@media(max-width:820px){.res,.covid .in{grid-template-columns:minmax(0,1fr)}.cases{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.contact .in{display:flex;flex-wrap:wrap;gap:24px 60px;align-items:center;justify-content:space-between}
+.contact p{font-size:clamp(19px,2.4vw,25px);font-weight:600;line-height:1.75;overflow-wrap:anywhere}
+.contact a{text-decoration-color:var(--am)}.contact a:hover{color:var(--am)}
+footer{padding-block:22px;font-size:15px;color:var(--soft);border-top:1px solid var(--line)}
+@media(max-width:900px){.res,.covid .in{grid-template-columns:minmax(0,1fr)}.cases{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){
-.hero{grid-template-columns:minmax(0,1fr);gap:0}.hero>div{padding-bottom:12px}.hero img{width:min(68%,270px)}
-.top nav{order:3;width:100%}.top nav{display:flex;justify-content:space-between;gap:8px}.top a{font-size:16px}
+.hero{grid-template-columns:minmax(0,1fr);gap:26px}.hex{width:min(66%,250px);order:-1}
+nav{order:3;width:100%;justify-content:space-between;gap:4px}.top a{font-size:clamp(14px,4.2vw,16px)}
 .cases,.two{grid-template-columns:minmax(0,1fr)}.jobs>li{grid-template-columns:minmax(0,1fr)}
-.row{grid-template-columns:108px minmax(0,1fr);gap:8px;font-size:16px}}
-nav{display:flex;flex-wrap:wrap;gap:4px 22px}
+.row{grid-template-columns:112px minmax(0,1fr);gap:8px;font-size:16px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-@media print{.top,.plant,.act{display:none}}
+@media print{:root{--bg:#fff;--ink:#111;--soft:#444;--pan:#fff;--line:#bbb;--az:#00638a;--am:#7a6100;--glow:none;--glowy:none}*{text-shadow:none!important;box-shadow:none!important}.top,#cena,.act,.covid img{display:none!important}header,.cases li{background:none}.role,.hero .txt,.cases p,.covid p{color:#222}}
 </style>
 </head>
 <body>
@@ -112,29 +125,26 @@ nav{display:flex;flex-wrap:wrap;gap:4px 22px}
 <p class="txt"><span lang="pt">Lidero projetos industriais e implanto linhas de produção e novas áreas produtivas. Tenho formação em Engenharia de Produção, Desenho Industrial e Mecânica, e experiência em eletrodomésticos, compressores, autopeças, equipamentos odontológicos e consultoria Lean.</span><span lang="en">I lead industrial projects and implement production lines and new manufacturing areas. My background combines production engineering, industrial design and mechanics, with experience in home appliances, compressors, automotive parts, dental equipment and Lean consulting.</span></p>
 <div class="act"><a href="mailto:kleber@markideng.com"><span lang="pt">Enviar e-mail</span><span lang="en">Send an email</span></a><a href="https://www.linkedin.com/in/markideng/">LinkedIn</a></div>
 </div>
-<img src="img/retrato.webp" alt="Kleber da Silveira" width="620">
+<div class="hex"><img src="img/kleber.jpg" alt="Kleber da Silveira" width="780" height="901">
+<svg viewBox="0 0 866 1000" aria-hidden="true"><path d="M433 8 858 254V746L433 992 8 746V254z" stroke="#27c8ff" stroke-width="30" opacity=".18"/><path d="M433 8 858 254V746L433 992 8 746V254z" stroke="#27c8ff" stroke-width="14" opacity=".4"/><path d="M433 8 858 254V746L433 992 8 746V254z" stroke="#e6f9ff" stroke-width="5"/><path d="M700 837 433 992 8 746V600" stroke="#ffd21f" stroke-width="20" opacity=".45"/><path d="M700 837 433 992 8 746V600" stroke="#ffe682" stroke-width="7"/></svg></div>
 </div>
-<svg class="plant" viewBox="0 0 1400 250" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Linha de montagem de refrigeradores / Refrigerator assembly line">
-<defs>
-<linearGradient id="g" x2="1" y2="0"><stop stop-color="#fff"/><stop offset="1" stop-color="#d3dfdf"/></linearGradient>
-<linearGradient id="s" x2="0" y2="1"><stop stop-color="#b9c8c9"/><stop offset="1" stop-color="#7f9699"/></linearGradient>
-<g id="frame"><path d="M0 0h84v150H0z" fill="#08333b"/><path d="M0 0h84v150H0zM8 8v134h68V8z" fill="url(#s)" fill-rule="evenodd"/><path d="M8 52h68v6H8zM8 98h68v5H8z" fill="#9fb3b5"/></g>
-<g id="fr"><path d="M84 0l16 7v143H84z" fill="#9db0b2"/><rect width="84" height="150" rx="5" fill="url(#g)"/><path d="M0 50h84v3H0z" fill="#8ea3a5"/><rect x="8" y="18" width="5" height="24" rx="2" fill="#6d8689"/><rect x="8" y="64" width="5" height="44" rx="2" fill="#6d8689"/></g>
-<g id="arm"><path d="M-34 0h68l-10-26h-48z" fill="#07282e"/><path d="M-13-24L-30-112l24-6L15-24z" fill="#ff6b2c"/><path d="M4-24L-14-116l8-2L15-24z" fill="#c94711"/><path d="M-24-126L72-158l8 20-92 34z" fill="#ff6b2c"/><path d="M-12-104l92-34-3-8-92 33z" fill="#c94711"/><circle cx="-17" cy="-114" r="17" fill="#07282e"/><circle cx="-17" cy="-114" r="7" fill="#b9c8c9"/><circle cx="75" cy="-148" r="12" fill="#07282e"/><path d="M69-140h12v26h-12zM60-114h30v7H60z" fill="#b9c8c9"/></g>
-</defs>
-<path d="M0 60h1400v190H0z" fill="#0f535e"/><path d="M0 60h1400v8H0z" fill="#1b6875"/>
-<g fill="#0d4650"><path d="M90 86h150v60H90zM400 86h150v60H400zM710 86h150v60H710zM1020 86h150v60h-150zM1290 86h110v60h-110z"/></g>
-<use href="#frame" x="60" y="52"/><use href="#frame" x="330" y="52"/>
-<g transform="translate(600 52)"><use href="#frame"/><path d="M0 53h84v97H0z" fill="url(#g)"/><rect x="8" y="64" width="5" height="44" rx="2" fill="#6d8689"/></g>
-<use href="#fr" x="870" y="52"/><use href="#fr" x="1090" y="52"/><use href="#fr" x="1290" y="52"/>
-<use href="#arm" x="520" y="204"/><use href="#arm" x="230" y="204"/>
-<path d="M0 202h1400v18H0z" fill="url(#s)"/><path d="M0 202h1400v4H0z" fill="#e3ebeb"/><path d="M0 220h1400v30H0z" fill="#07282e"/>
-<g id="r" fill="#4d676b"></g>
-</svg>
+<div id="cena">
+<canvas id="c3d" aria-hidden="true"></canvas>
+<ul id="nomes">
+<li><span lang="pt">Geladeira</span><span lang="en">Refrigerator</span></li>
+<li><span lang="pt">Automóveis</span><span lang="en">Automotive</span></li>
+<li><span lang="pt">Lingotes de alumínio</span><span lang="en">Aluminum ingots</span></li>
+<li><span lang="pt">Têxtil</span><span lang="en">Textiles</span></li>
+<li><span lang="pt">Simulação de porto</span><span lang="en">Port simulation</span></li>
+<li><span lang="pt">Refrigerador de duas portas</span><span lang="en">Two-door refrigerator</span></li>
+<li><span lang="pt">Compressor</span><span lang="en">Compressor</span></li>
+</ul>
+<button id="pausa" hidden aria-label="Pausar animação / Pause animation"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="pa" d="M2 1h4v14H2zM10 1h4v14h-4z"/><path class="to" d="M3 1l12 7-12 7z"/></svg></button>
+</div>
 </header>
 <main>
 <section id="results"><div class="in">
-<h2><span lang="pt">Ganho mediano de 31%, medido ou estimado, em 14 projetos Lean</span><span lang="en">A median gain of 31%, measured or estimated, in 14 Lean projects</span></h2>
+<h2><span lang="pt">Ganho mediano de 31<b class="pc">%</b>, medido ou estimado, em 14 projetos Lean</span><span lang="en">A median gain of 31<b class="pc">%</b>, measured or estimated, in 14 Lean projects</span></h2>
 <p class="lead"><span lang="pt">Como consultor do SENAI, concluí 36 projetos em mais de 30 empresas. O gráfico mostra os ganhos de eficiência, medidos ou estimados, em dois programas com escopo comparável: 14 projetos Lean e 4 projetos Rota 2030, de 600 horas cada.</span><span lang="en">As a consultant for SENAI, Brazil's national industrial training service, I delivered 36 projects for more than 30 companies. The chart shows measured or estimated efficiency gains in two programs of comparable scope: 14 Lean projects and 4 automotive projects of 600 hours each (Rota 2030, a federal program).</span></p>
 <div class="res">
 <div><div class="big">31%</div><p><span lang="pt">de ganho mediano de eficiência</span><span lang="en">median efficiency gain</span></p><p><span lang="pt">O menor ganho foi 21% e o maior, 106%. Nos projetos Rota 2030, ficou entre 18% e 37%.</span><span lang="en">Gains ranged from 21% to 106%. In the Rota 2030 projects they were between 18% and 37%.</span></p></div>
@@ -198,12 +208,18 @@ const cases=[
 $('cs').innerHTML=cases.map(c=>`<li><strong>${c[0]}</strong><h3>${c[1]}</h3><p>${c[2]}</p></li>`).join('');
 
 const jobs=[
+[t('jan a fev/2026','Jan – Feb 2026'),t('Consultor de Eficiência Operacional','Operational Efficiency Consultant'),t('Indústria de alumínio, por projeto','Aluminum industry, contract'),[
+t('Mapa de fluxo de valor e BI aplicados à operação.','Applied value stream mapping and BI to operations.')]],
 [t('fev/2024 a nov/2025','Feb 2024 – Nov 2025'),t('Líder de Projetos Industriais e Montagem','Project Leader, Industrial and Assembly Projects'),t('Whirlpool, como terceiro','Whirlpool, contractor'),[
 t('Liderança de projetos, com implantação de linhas de produção e novas áreas produtivas.','Led projects and implemented production lines and new manufacturing areas.'),
 t('Gestão de CAPEX, gestão de mudança e especificação de maquinário.','Managed project CAPEX and change management, and specified machinery.'),
 t('Validação técnica de novos produtos e processos.','Carried out technical validation of new products and processes.')]],
 [t('ago/2023 a jan/2024','Aug 2023 – Jan 2024'),t('Gerente de Marketing e Comercial','Marketing and Sales Manager'),'K&amp;L Metrologia',[
 t('Planejamento estratégico, prospecção de clientes e gestão da equipe.','Led strategic planning, customer prospecting and the team.')]],
+[t('abr a jul/2023','Apr – Jul 2023'),t('Supervisor de Produção','Production Supervisor'),t('Oficina de automóveis, São Paulo, por projeto','Automobile repair shop, São Paulo, contract'),[
+t('Supervisão da produção da oficina, com apoio de BI.','Supervised workshop production, supported by BI.')]],
+[t('ago a nov/2022','Aug – Nov 2022'),t('Consultor','Consultant'),t('Indústria de alimentos, por projeto','Food industry, contract'),[
+t('Mapeamento do fluxo de valor e do quadro de pessoal.','Mapped the value stream and staffing.')]],
 [t('abr/2017 a mai/2022','Apr 2017 – May 2022'),t('Consultor Empresarial, Lean e Simulação','Business Consultant, Lean and Simulation'),'SENAI (FIESC)',[
 t('Implantação de cultura Lean em indústrias de Santa Catarina.','Implemented Lean culture in manufacturing companies in Santa Catarina.'),
 t('Mapeamento de processos com BPM, mapa de fluxo de valor e BI.','Mapped processes with BPM, value stream mapping and BI.'),
@@ -239,7 +255,6 @@ $('sk').innerHTML=dl([
 ['Software','Creo (Pro/E), NX, CATIA, Moldflow, FlexSim, Power BI, Looker Studio'],
 [t('Idiomas','Languages'),t('Português nativo, inglês avançado, espanhol intermediário','Native Portuguese, advanced English, intermediate Spanish')]]);
 
-$('r').innerHTML=Array.from({length:36},(_,i)=>`<circle cx="${20+i*40}" cy="233" r="8"/>`).join('');
 
 const set=l=>{root.dataset.l=l;root.lang=l==='pt'?'pt-BR':'en';for(const k of['pt','en'])$('b-'+k).setAttribute('aria-pressed',k===l)};
 const save=l=>{set(l);try{localStorage.setItem('lang',l)}catch{}};
@@ -251,5 +266,7 @@ if(!fromHash())set(old==='pt'||old==='en'?old:/^pt/i.test(navigator.language)?'p
 addEventListener('hashchange',fromHash);
 }
 </script>
+<script src="vendor/three.min.js" defer></script>
+<script src="produtos.js" defer></script>
 </body>
 </html>

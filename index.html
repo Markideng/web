@@ -68,7 +68,6 @@ main>section:nth-child(even)::before{background:var(--am);box-shadow:var(--glowy
 .big+p{margin-top:8px;max-width:30ch}.dois{margin-top:26px}
 
 .row{display:grid;grid-template-columns:160px minmax(0,1fr);gap:14px;align-items:center;border-top:1px solid var(--line);min-height:56px;line-height:1.25}
-.row small{display:block;font-size:14px;color:var(--soft)}
 .dots{position:relative;height:40px;margin-inline:8px}
 .dots i{position:absolute;top:13px;width:14px;height:14px;margin-left:-7px;border-radius:50%;border:2px solid var(--az);background:#27c8ff50;box-shadow:0 0 9px #27c8ff90}
 .dots b{position:absolute;top:4px;bottom:4px;width:3px;margin-left:-1.5px;background:var(--am);box-shadow:var(--glowy)}
@@ -105,7 +104,9 @@ main>section:nth-child(even)::before{background:var(--am);box-shadow:var(--glowy
 .videos figure{margin:0}.tela{border:1px solid #1c5570;background:#03070d}
 .tela iframe{display:block;width:100%;aspect-ratio:16/9;border:0}
 .videos figcaption{margin-top:10px;font-size:15px;color:#cfe0e8}
-.pontos{display:flex;justify-content:center;margin-top:6px}
+.passa{display:flex;justify-content:center;align-items:center;margin-top:6px}.pontos{display:flex}
+#toca{width:36px;height:32px;border:0;background:none;color:var(--az);cursor:pointer;display:grid;place-items:center}
+#toca svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2}#toca[aria-pressed=true] .pl,#toca[aria-pressed=false] .ps{display:none}
 .pontos button{width:30px;height:32px;border:0;background:none;cursor:pointer;display:grid;place-items:center}
 .pontos button::before{content:"";width:9px;height:9px;border-radius:50%;border:1.5px solid var(--az)}
 .pontos button[aria-current=true]::before{background:var(--am);border-color:var(--am);box-shadow:var(--glowy)}
@@ -180,12 +181,12 @@ html{scroll-padding-top:92px}.top{padding-block:4px 0}.logo{height:34px}nav{orde
 </header>
 <main>
 <section id="results"><div class="in">
-<h2><span lang="pt">36 projetos em mais de 30 empresas, com ganho mediano de 30<b class="pc">%</b></span><span lang="en">36 projects for more than 30 companies, with a median gain of 30<b class="pc">%</b></span></h2>
-<p class="lead"><span lang="pt">Projetos de Lean e simulação que concluí como consultor do SENAI, em Santa Catarina. O gráfico mostra o ganho de eficiência de 35 deles, por setor.</span><span lang="en">Lean and simulation projects I delivered as a consultant for SENAI, Brazil's national industrial training service, in the state of Santa Catarina. The chart shows the efficiency gain of 35 of them, by sector.</span></p>
+<h2><span lang="pt">Mais de 50 projetos concluídos, em mais de 30 empresas</span><span lang="en">More than 50 projects delivered for more than 30 companies</span></h2>
+<p class="lead"><span lang="pt">O gráfico mostra, por setor, o ganho de eficiência de 35 projetos de Lean e simulação com registro, que concluí como consultor do SENAI, em Santa Catarina.</span><span lang="en">The chart shows, by sector, the efficiency gain of 35 Lean and simulation projects on record, which I delivered as a consultant for SENAI, Brazil's national industrial training service, in the state of Santa Catarina.</span></p>
 <div class="res">
-<div><div class="big">36</div><p><span lang="pt">projetos concluídos</span><span lang="en">projects delivered</span></p>
-<div class="big dois">30%</div><p><span lang="pt">de ganho mediano de eficiência. O menor foi 10% e o maior, 106%.</span><span lang="en">median efficiency gain. The lowest was 10% and the highest 106%.</span></p></div>
-<div><div id="chart"></div><p class="key"><i></i><span lang="pt">um projeto</span><span lang="en">one project</span><b></b><span lang="pt">mediana dos projetos</span><span lang="en">median of the projects</span></p></div>
+<div><div class="big"><span lang="pt">+50</span><span lang="en">50+</span></div><p><span lang="pt">projetos concluídos</span><span lang="en">projects delivered</span></p>
+<div class="big dois">30%</div><p><span lang="pt">de ganho mediano de eficiência nos 35 projetos do gráfico. O menor foi 10% e o maior, 106%.</span><span lang="en">median efficiency gain across the 35 projects in the chart. The lowest was 10% and the highest 106%.</span></p></div>
+<div><div id="chart"></div><p class="key"><i></i><span lang="pt">um projeto</span><span lang="en">one project</span><b></b><span lang="pt">mediana dos 35</span><span lang="en">median of the 35</span></p></div>
 </div></div></section>
 
 <section class="steel" id="cases"><div class="in">
@@ -216,7 +217,7 @@ html{scroll-padding-top:92px}.top{padding-block:4px 0}.logo{height:34px}nav{orde
 </div>
 <button id="ant" aria-label="Foto anterior / Previous photo"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M11 2 5 8l6 6"/></svg></button>
 <button id="prox" aria-label="Próxima foto / Next photo"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m5 2 6 6-6 6"/></svg></button></div>
-<div class="pontos" id="pontos"></div>
+<div class="passa"><button id="toca" aria-label="Passar as fotos sozinho / Autoplay photos" aria-pressed="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="ps" d="M5 3v10M11 3v10"/><path class="pl" d="M5 3l8 5-8 5z"/></svg></button><div class="pontos" id="pontos"></div></div>
 </div>
 </div>
 <div class="in videos">
@@ -242,7 +243,7 @@ html{scroll-padding-top:92px}.top{padding-block:4px 0}.logo{height:34px}nav{orde
 const $=i=>document.getElementById(i), root=document.documentElement;
 const t=(p,e)=>`<span lang="pt">${p}</span><span lang="en">${e}</span>`;
 
-// Ganho de eficiência por projeto (%), arredondado, sem nome de cliente. São 35 dos 36 projetos: um não tem ganho registrado.
+// Ganho de eficiência por projeto (%), arredondado, sem nome de cliente. São os 35 com ganho registrado, de mais de 50 concluídos.
 // Inclui simulações e diagnósticos; por isso o texto não diz que os ganhos foram medidos.
 const gains=[
 [t('Têxtil e confecção','Textiles and apparel'),[31,54,16,23,40,35,22,30,61,16,39]],
@@ -252,7 +253,7 @@ const gains=[
 [t('Móveis e madeira','Furniture and wood'),[37,33]],
 [t('Construção, náutico, porto e ensino','Construction, boats, port and education'),[23,96,10,20]]];
 const x=v=>v/110*100;
-$('chart').innerHTML=gains.map(([n,g])=>`<div class="row"><div>${n}<small>${t(g.length+' projetos',g.length+' projects')}</small></div><div class="dots">${g.map(v=>`<i style="left:${x(v)}%"></i>`).join('')}<b style="left:${x(30)}%"></b></div></div>`).join('')
+$('chart').innerHTML=gains.map(([n,g])=>`<div class="row"><div>${n}</div><div class="dots">${g.map(v=>`<i style="left:${x(v)}%"></i>`).join('')}<b style="left:${x(30)}%"></b></div></div>`).join('')
 +`<div class="row axis"><div></div><div class="dots">${[0,25,50,75,100].map(v=>`<span style="left:${x(v)}%">${v}%</span>`).join('')}</div></div>`;
 
 const cases=[
@@ -317,9 +318,17 @@ $('sk').innerHTML=dl([
 const tr=$('trilho'),fs=[...tr.children];let foto=0;
 $('pontos').innerHTML=fs.map((_,i)=>`<button aria-label="Foto ${i+1} / Photo ${i+1}"></button>`).join('');
 const pt=[...$('pontos').children],marca=()=>pt.forEach((b,i)=>b.setAttribute('aria-current',i===foto));
-const vai=i=>{foto=(i+fs.length)%fs.length;marca();tr.scrollTo({left:foto*tr.clientWidth,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
-$('ant').onclick=()=>vai(foto-1);$('prox').onclick=()=>vai(foto+1);pt.forEach((b,i)=>b.onclick=()=>vai(i));
-tr.onkeydown=e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();vai(foto+d)}};
+const calmo=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const vai=i=>{const volta=i>=fs.length;foto=(i+fs.length)%fs.length;marca();tr.scrollTo({left:foto*tr.clientWidth,behavior:calmo||volta?'auto':'smooth'})};
+// Avanço automático a cada 1 s, só com as fotos na tela. Usar as fotos à mão pausa; o botão retoma.
+let toca=!calmo,naTela=false,relogio;
+const ritmo=()=>{clearInterval(relogio);if(toca&&naTela)relogio=setInterval(()=>vai(foto+1),1000);$('toca').setAttribute('aria-pressed',toca)};
+const mao=i=>{toca=false;ritmo();vai(i)};
+$('toca').onclick=()=>{toca=!toca;ritmo()};
+new IntersectionObserver(e=>{naTela=e[e.length-1].isIntersecting;if(naTela)fs.forEach(f=>f.firstElementChild.loading='eager');ritmo()},{threshold:.4}).observe(tr);
+tr.addEventListener('pointerdown',()=>{toca=false;ritmo()});tr.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)>Math.abs(e.deltaY)){toca=false;ritmo()}},{passive:true});
+$('ant').onclick=()=>mao(foto-1);$('prox').onclick=()=>mao(foto+1);pt.forEach((b,i)=>b.onclick=()=>mao(i));
+tr.onkeydown=e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();mao(foto+d)}};
 let parou;tr.addEventListener('scroll',()=>{clearTimeout(parou);parou=setTimeout(()=>{foto=Math.round(tr.scrollLeft/tr.clientWidth);marca()},90)});
 marca();
 

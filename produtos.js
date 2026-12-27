@@ -5,12 +5,47 @@ const T = window.THREE, box = document.getElementById('cena'), cv = document.get
 const AZ = 0x27c8ff, AM = 0xffd21f, BR = 0xf2fbff;
 const V = (x, y, z) => new T.Vector3(x, y, z);
 
-// Um produto = sólido escuro (esconde as linhas de trás) + arestas luminosas.
+// Um produto = sólido escuro (esconde as linhas de trás) + arestas luminosas + malha fina que descreve o volume.
+const FIO = .19; // distância entre os fios da malha
 function produto(monta) {
-  const g = new T.Group(), massa = [], segs = { [AZ]: [], [AM]: [], [BR]: [] };
+  const g = new T.Group(), massa = [], segs = { [AZ]: [], [AM]: [], [BR]: [] }, fios = { [AZ]: [], [AM]: [], [BR]: [] };
   const escuro = new T.MeshBasicMaterial({ color: 0x050d16, polygonOffset: true, polygonOffsetFactor: 2, polygonOffsetUnits: 2, side: T.DoubleSide });
   const linha = (cor, ...p) => { for (let i = 1; i < p.length; i++) segs[cor].push(p[i - 1], p[i]); };
+  const fio = (cor, m, ...p) => { p = p.map(v => v.clone().applyMatrix4(m)); for (let i = 1; i < p.length; i++) fios[cor].push(p[i - 1], p[i]); };
+  // Peças de faces planas: cortes paralelos nos três eixos, como as seções de um desenho técnico.
+  const cortes = (cor, geo, m) => {
+    geo.computeBoundingBox(); const a = (geo.index ? geo.toNonIndexed() : geo).attributes.position, { min, max } = geo.boundingBox, P = [V(0, 0, 0), V(0, 0, 0), V(0, 0, 0)];
+    for (const e of ['x', 'y', 'z']) {
+      const t = max[e] - min[e], n = t < .1 ? 1 : Math.max(2, Math.round(t / FIO));
+      for (let i = 0; i < a.count; i += 3) {
+        for (let j = 0; j < 3; j++) P[j].fromBufferAttribute(a, i + j);
+        const u = P.map(p => (p[e] - min[e]) / t * n), k0 = Math.max(1, Math.ceil(Math.min(...u) + 1e-4)), k1 = Math.min(n - 1, Math.floor(Math.max(...u) - 1e-4));
+        for (let k = k0; k <= k1; k++) {
+          const q = [];
+          for (let j = 0; j < 3; j++) { const b = (j + 1) % 3; if ((u[j] < k) !== (u[b] < k)) q.push(P[j].clone().lerp(P[b], (k - u[j]) / (u[b] - u[j]))); }
+          if (q.length === 2) fio(cor, m, ...q);
+        }
+      }
+    }
+  };
+  // Peças de revolução: meridianos e paralelos. O perfil é [raio, altura].
+  const revolucao = (cor, perfil, raios, m) => {
+    const em = (r, y, a) => V(r * Math.sin(a), y, r * Math.cos(a)), volta = Array.from({ length: 33 }, (_, i) => i / 32 * 2 * Math.PI);
+    for (let k = 0; k < raios; k++) fio(cor, m, ...perfil.map(p => em(p[0], p[1], k / raios * 2 * Math.PI)));
+    for (let i = 1; i < perfil.length; i++) {
+      const [a, b] = [perfil[i - 1], perfil[i]], n = Math.max(1, Math.round(Math.hypot(b[0] - a[0], b[1] - a[1]) / FIO));
+      for (let k = i > 1 ? 0 : 1; k < n; k++) { const q = k / n, R = a[0] + (b[0] - a[0]) * q, y = a[1] + (b[1] - a[1]) * q; if (R > .05) fio(cor, m, ...volta.map(t => em(R, y, t))); }
+    }
+  };
+  const malha = (cor, geo, m) => {
+    if (geo.type === 'BufferGeometry' || geo.type === 'TubeGeometry') return; // corpo e tubo já trazem os próprios fios
+    const p = geo.parameters || {};
+    if (geo.type === 'LatheGeometry') revolucao(cor, p.points.map(q => [q.x, q.y]), 28, m);
+    else if (geo.type === 'CylinderGeometry' && p.radialSegments > 8) { const R = Math.max(p.radiusTop, p.radiusBottom), h = p.height / 2; revolucao(cor, [[0, -h], [p.radiusBottom, -h], [p.radiusTop, h], [0, h]], R < .2 ? 8 : R < .45 ? 16 : 28, m); }
+    else if (geo.type !== 'CylinderGeometry' || p.radialSegments < 6) cortes(cor, geo, m);
+  };
   const solido = (geo, cor, m = new T.Matrix4(), ang = 24, arestas = true) => {
+    malha(cor, geo, m);
     geo.applyMatrix4(m); const pos = (geo.index ? geo.toNonIndexed() : geo).attributes.position.array; for (let i = 0; i < pos.length; i++) massa.push(pos[i]);
     if (!arestas) return;
     const a = new T.EdgesGeometry(geo, ang).attributes.position;
@@ -28,19 +63,22 @@ function produto(monta) {
   // Corpo arredondado a partir da silhueta lateral: contorno cheio no meio e reduzido nos lados.
   const corpo = (cor, pts, esp, k = .76) => {
     const n = pts.length, cx = pts.reduce((a, q) => a + q[0], 0) / n, cy = pts.reduce((a, q) => a + q[1], 0) / n;
-    const lado = z => pts.map(q => V(cx + (q[0] - cx) * k, cy + (q[1] - cy) * k, z)), M = pts.map(q => V(q[0], q[1], 0)), A = lado(esp), B = lado(-esp), v = [];
-    const tri = T.ShapeUtils.triangulateShape(pts.map(q => new T.Vector2(q[0], q[1])), []);
-    for (const L of [A, B]) {
-      for (const t of tri) for (const i of t) v.push(...L[i].toArray());
-      for (let i = 0; i < n; i++) { const j = (i + 1) % n; for (const q of [M[i], M[j], L[j], M[i], L[j], L[i]]) v.push(...q.toArray()); linha(cor, L[i], L[j]); if (i % 2) linha(cor, M[i], L[i]); }
+    pts = new T.CatmullRomCurve3(pts.map(q => V(q[0], q[1], 0)), true, 'centripetal').getPoints(n * 3).slice(0, -1).map(q => [q.x, q.y]);
+    const N = pts.length, C = 5, v = [], Id = new T.Matrix4(), tri = T.ShapeUtils.triangulateShape(pts.map(q => new T.Vector2(q[0], q[1])), []);
+    // Mesma silhueta e mesmas laterais; entre elas, camadas em arco no lugar de um único chanfro.
+    const camada = c => { const a = c / C * Math.PI / 2, e = k + (1 - k) * Math.cos(a), z = esp * Math.sin(a); return s => pts.map(q => V(cx + (q[0] - cx) * e, cy + (q[1] - cy) * e, s * z)); };
+    for (const s of [1, -1]) {
+      for (let c = 0; c < C; c++) { const A = camada(c)(s), B = camada(c + 1)(s); for (let i = 0; i < N; i++) { const j = (i + 1) % N; for (const q of [A[i], A[j], B[j], A[i], B[j], B[i]]) v.push(...q.toArray()); fio(cor, Id, A[i], B[i]); } fio(cor, Id, ...B, B[0]); }
+      const L = camada(C)(s), face = []; for (const t of tri) for (const i of t) face.push(...L[i].toArray());
+      v.push(...face); const g = new T.BufferGeometry().setAttribute('position', new T.Float32BufferAttribute(face, 3)); cortes(cor, g, Id);
     }
-    for (let i = 0; i < n; i++) linha(cor, M[i], M[(i + 1) % n]);
+    const M = camada(0)(1); linha(cor, ...M, M[0]);
     solido(new T.BufferGeometry().setAttribute('position', new T.Float32BufferAttribute(v, 3)), cor, undefined, 1, false);
   };
   const tubo = (cor, pts, raio) => {
     const N = 20, geo = new T.TubeGeometry(new T.CatmullRomCurve3(pts), N, raio, 8), a = geo.attributes.position, at = (i, j) => new T.Vector3().fromBufferAttribute(a, i * 9 + j);
-    for (let j = 0; j < 8; j += 2) linha(cor, ...Array.from({ length: N + 1 }, (_, i) => at(i, j)));
-    for (let i = 0; i <= N; i += 5) linha(cor, ...Array.from({ length: 9 }, (_, j) => at(i, j)));
+    const Id = new T.Matrix4(); for (let j = 0; j < 8; j++) (j % 4 ? (...p) => fio(cor, Id, ...p) : (...p) => linha(cor, ...p))(...Array.from({ length: N + 1 }, (_, i) => at(i, j)));
+    for (let i = 0; i <= N; i++) (i % 10 ? (...p) => fio(cor, Id, ...p) : (...p) => linha(cor, ...p))( ...Array.from({ length: 9 }, (_, j) => at(i, j)));
     solido(geo, cor, undefined, 1, false);
   };
   monta({ linha, solido, caixa, circulo, cil: cil3, roda, corpo, tubo });
@@ -48,7 +86,7 @@ function produto(monta) {
   const cil = new T.CylinderGeometry(1, 1, 1, 6, 1, true), M = new T.Matrix4(), q = new T.Quaternion(), up = V(0, 1, 0);
   for (const cor in segs) {
     const s = segs[cor], n = s.length / 2; if (!n) continue;
-    for (const [r, op, c] of [[.024, 1, new T.Color(+cor).lerp(new T.Color(0xffffff), .35)], [.06, .3, new T.Color(+cor)], [.13, .1, new T.Color(+cor)]]) {
+    for (const [r, op, c] of [[.013, 1, new T.Color(+cor).lerp(new T.Color(0xffffff), .35)], [.036, .26, new T.Color(+cor)], [.09, .07, new T.Color(+cor)]]) {
       const im = new T.InstancedMesh(cil, new T.MeshBasicMaterial({ color: c, transparent: op < 1, opacity: op, blending: op < 1 ? T.AdditiveBlending : T.NormalBlending, depthWrite: op === 1 }), n);
       for (let i = 0; i < n; i++) {
         const a = s[2 * i], b = s[2 * i + 1], d = b.clone().sub(a), L = d.length() || 1e-4;
@@ -58,6 +96,8 @@ function produto(monta) {
       im.frustumCulled = false; g.add(im);
     }
   }
+  // Os fios têm sempre 1 pixel: não engrossam o desenho e pesam pouco no celular.
+  for (const cor in fios) if (fios[cor].length) g.add(new T.LineSegments(new T.BufferGeometry().setFromPoints(fios[cor]), new T.LineBasicMaterial({ color: +cor, transparent: true, opacity: +cor === BR ? .42 : .55, depthWrite: false })));
   return g;
 }
 const forma = p => new T.Shape(p.map(a => new T.Vector2(a[0], a[1])));

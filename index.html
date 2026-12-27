@@ -13,7 +13,7 @@
 <style>
 :root{color-scheme:dark;--bg:#03070d;--ink:#eef8fc;--soft:#a3bac6;--az:#27c8ff;--am:#ffd21f;--line:#14394c;--pan:#06121c;--glow:0 0 6px #27c8ffb0,0 0 22px #27c8ff55;--glowy:0 0 6px #ffd21fa0,0 0 22px #ffd21f45;--tit:Michroma,"Segoe UI",Arial,sans-serif}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:16px;background:var(--bg)}
+html{scroll-behavior:smooth;scroll-padding-top:62px;background:var(--bg)}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Exo 2","Segoe UI",Arial,sans-serif;overflow-x:clip}
 :root[data-l=pt] [lang=en],:root[data-l=en] [lang=pt]{display:none}
 .in{width:min(1160px,100% - 40px);margin-inline:auto}
@@ -28,7 +28,8 @@ a{color:inherit;text-underline-offset:4px}
 .lead{color:var(--soft);max-width:62ch;margin-top:16px}
 
 header{overflow:hidden;background:radial-gradient(60% 46% at 74% 34%,#0a3247 0,#03070d00 100%)}
-.top{display:flex;flex-wrap:wrap;gap:4px 22px;align-items:center;padding-block:12px}
+.barra{position:sticky;top:0;z-index:20;background:#03070d;border-bottom:1px solid var(--line);box-shadow:0 6px 20px #03070d}
+.top{display:flex;flex-wrap:wrap;gap:0 22px;align-items:center;padding-block:8px}
 nav{display:flex;flex-wrap:wrap;gap:4px 26px}
 .top a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-weight:500}
 .top a:hover{color:var(--az);text-shadow:var(--glow)}
@@ -64,8 +65,8 @@ main>section:nth-child(even)::before{background:var(--am);box-shadow:var(--glowy
 .res{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:clamp(28px,5vw,72px);margin-top:36px;align-items:center}
 .pc{font:500 1.08em/1 "Exo 2",Arial,sans-serif}
 .big{font:500 clamp(76px,10.5vw,126px)/1 "Exo 2",Arial,sans-serif;color:var(--am);text-shadow:0 0 26px #ffd21f60;letter-spacing:-.04em}
-.big+p{margin-top:14px;max-width:30ch}
-.big~p+p{margin-top:12px;color:var(--soft);max-width:38ch}
+.big+p{margin-top:8px;max-width:30ch}.dois{margin-top:26px}
+
 .row{display:grid;grid-template-columns:160px minmax(0,1fr);gap:14px;align-items:center;border-top:1px solid var(--line);min-height:56px;line-height:1.25}
 .row small{display:block;font-size:14px;color:var(--soft)}
 .dots{position:relative;height:40px;margin-inline:8px}
@@ -91,7 +92,7 @@ main>section:nth-child(even)::before{background:var(--am);box-shadow:var(--glowy
 .jobs ul{margin-top:8px;list-style:disc;padding-left:20px}
 .jobs ul li{padding-left:3px;max-width:66ch}.jobs ul li::marker{color:var(--am)}
 
-.covid .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(26px,4vw,60px);align-items:center}
+.covid .in:not(.videos){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(26px,4vw,60px);align-items:center}
 .quadro{position:relative;border:1.5px solid var(--az);box-shadow:var(--glow)}
 .trilho{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.trilho::-webkit-scrollbar{display:none}
 .trilho figure{flex:0 0 100%;margin:0;scroll-snap-align:start;scroll-snap-stop:always;background:#03070d}
@@ -100,6 +101,10 @@ main>section:nth-child(even)::before{background:var(--am);box-shadow:var(--glowy
 .quadro button{position:absolute;top:calc(50% - 44px);width:44px;height:48px;border:0;background:#03070db0;color:#fff;cursor:pointer;display:grid;place-items:center}
 .quadro button:hover{background:#03070d;color:var(--az)}#ant{left:0}#prox{right:0}
 .quadro button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2}
+.videos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:clamp(30px,4vw,48px)}
+.videos figure{margin:0}.tela{border:1px solid #1c5570;background:#03070d}
+.tela iframe{display:block;width:100%;aspect-ratio:16/9;border:0}
+.videos figcaption{margin-top:10px;font-size:15px;color:#cfe0e8}
 .pontos{display:flex;justify-content:center;margin-top:6px}
 .pontos button{width:30px;height:32px;border:0;background:none;cursor:pointer;display:grid;place-items:center}
 .pontos button::before{content:"";width:9px;height:9px;border-radius:50%;border:1.5px solid var(--az)}
@@ -114,19 +119,19 @@ section.contact{padding-block:20px}
 .contact a,.contact span.loc{display:inline-flex;align-items:center;min-height:44px;font-weight:600;overflow-wrap:anywhere}
 .contact a{text-decoration-color:var(--am)}.contact a:hover{color:var(--am)}
 footer{padding-block:22px;font-size:15px;color:var(--soft);border-top:1px solid var(--line)}
-@media(max-width:900px){.res,.covid .in{grid-template-columns:minmax(0,1fr)}.cases{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.res,.covid .in:not(.videos){grid-template-columns:minmax(0,1fr)}.cases{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){
 .hero{grid-template-columns:minmax(0,1fr);gap:26px}.hex{width:150px;order:-1;margin-inline:0}
-nav{order:3;width:100%;justify-content:space-between;gap:4px}.top a{font-size:clamp(14px,4.2vw,16px)}
-.cases,.two{grid-template-columns:minmax(0,1fr)}.jobs>li{grid-template-columns:minmax(0,1fr)}
+html{scroll-padding-top:92px}.top{padding-block:4px 0}.logo{height:34px}nav{order:3;width:100%;justify-content:space-between;gap:4px}.top a{font-size:clamp(14px,4.2vw,16px)}
+.cases,.two,.videos{grid-template-columns:minmax(0,1fr)}.jobs>li{grid-template-columns:minmax(0,1fr)}
 .row{grid-template-columns:112px minmax(0,1fr);gap:8px;font-size:16px}}
 @media(max-width:620px){.contact .in{gap:0 20px}.contact h2{order:-2}.contact span.loc{order:-1}.contact a{width:100%}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-@media print{:root{--bg:#fff;--ink:#111;--soft:#444;--pan:#fff;--line:#bbb;--az:#00638a;--am:#7a6100;--glow:none;--glowy:none}*{text-shadow:none!important;box-shadow:none!important}.top,#cena,.act,.car{display:none!important}header,.cases li{background:none}.role,.hero .txt,.cases p,.covid p{color:#222}}
+@media print{:root{--bg:#fff;--ink:#111;--soft:#444;--pan:#fff;--line:#bbb;--az:#00638a;--am:#7a6100;--glow:none;--glowy:none}*{text-shadow:none!important;box-shadow:none!important}.barra,#cena,.act,.car,.videos{display:none!important}header,.cases li{background:none}.role,.hero .txt,.cases p,.covid p{color:#222}}
 </style>
 </head>
 <body>
-<header>
+<div class="barra">
 <div class="in top">
 <img class="logo" src="img/logo.png" alt="" width="138" height="160">
 <nav aria-label="Seções / Sections">
@@ -137,6 +142,8 @@ nav{order:3;width:100%;justify-content:space-between;gap:4px}.top a{font-size:cl
 </nav>
 <div class="lang" role="group" aria-label="Idioma / Language"><button id="b-pt" aria-label="Português"><svg viewBox="0 0 28 20" aria-hidden="true"><path fill="#009c3b" d="M0 0h28v20H0z"/><path fill="#ffdf00" d="M14 2l11.5 8L14 18 2.500 10z"/><circle cx="14" cy="10" r="4.600" fill="#002776"/><path d="M9.700 8.900q4.600-.6 8.500 2.700" stroke="#fff" stroke-width="1" fill="none"/></svg><b>PT</b></button><button id="b-en" aria-label="English"><svg viewBox="0 0 28 20" aria-hidden="true"><path fill="#fff" d="M0 0h28v20H0z"/><path stroke="#b22234" stroke-width="1.540" d="M0 .77h28M0 3.850h28M0 6.920h28M0 10h28M0 13.080h28M0 16.150h28M0 19.230h28"/><path fill="#3c3b6e" d="M0 0h12v10.770H0z"/><path stroke="#fff" stroke-width="1.100" stroke-linecap="round" stroke-dasharray="0 2.400" d="M1.300 2h10M2.500 4.200h8M1.300 6.400h10M2.500 8.600h8"/></svg><b>EN</b></button></div>
 </div>
+</div>
+<header>
 <div class="in hero">
 <div>
 <h1>Kleber da Silveira</h1>
@@ -173,16 +180,17 @@ nav{order:3;width:100%;justify-content:space-between;gap:4px}.top a{font-size:cl
 </header>
 <main>
 <section id="results"><div class="in">
-<h2><span lang="pt">Ganho mediano de 31<b class="pc">%</b>, medido ou estimado, em 14 projetos Lean</span><span lang="en">A median gain of 31<b class="pc">%</b>, measured or estimated, in 14 Lean projects</span></h2>
-<p class="lead"><span lang="pt">Como consultor do SENAI, concluí 36 projetos em mais de 30 empresas. O gráfico mostra os ganhos de eficiência, medidos ou estimados, em dois programas com escopo comparável: 14 projetos Lean e 4 projetos Rota 2030, de 600 horas cada.</span><span lang="en">As a consultant for SENAI, Brazil's national industrial training service, I delivered 36 projects for more than 30 companies. The chart shows measured or estimated efficiency gains in two programs of comparable scope: 14 Lean projects and 4 automotive projects of 600 hours each (Rota 2030, a federal program).</span></p>
+<h2><span lang="pt">36 projetos em mais de 30 empresas, com ganho mediano de 30<b class="pc">%</b></span><span lang="en">36 projects for more than 30 companies, with a median gain of 30<b class="pc">%</b></span></h2>
+<p class="lead"><span lang="pt">Projetos de Lean e simulação que concluí como consultor do SENAI, em Santa Catarina. O gráfico mostra o ganho de eficiência de 35 deles, por setor.</span><span lang="en">Lean and simulation projects I delivered as a consultant for SENAI, Brazil's national industrial training service, in the state of Santa Catarina. The chart shows the efficiency gain of 35 of them, by sector.</span></p>
 <div class="res">
-<div><div class="big">31%</div><p><span lang="pt">de ganho mediano de eficiência</span><span lang="en">median efficiency gain</span></p><p><span lang="pt">O menor ganho foi 21% e o maior, 106%. Nos projetos Rota 2030, ficou entre 18% e 37%.</span><span lang="en">Gains ranged from 21% to 106%. In the Rota 2030 projects they were between 18% and 37%.</span></p></div>
-<div><div id="chart"></div><p class="key"><i></i><span lang="pt">um projeto</span><span lang="en">one project</span><b></b><span lang="pt">mediana dos 14 projetos Lean</span><span lang="en">median of the 14 Lean projects</span></p></div>
+<div><div class="big">36</div><p><span lang="pt">projetos concluídos</span><span lang="en">projects delivered</span></p>
+<div class="big dois">30%</div><p><span lang="pt">de ganho mediano de eficiência. O menor foi 10% e o maior, 106%.</span><span lang="en">median efficiency gain. The lowest was 10% and the highest 106%.</span></p></div>
+<div><div id="chart"></div><p class="key"><i></i><span lang="pt">um projeto</span><span lang="en">one project</span><b></b><span lang="pt">mediana dos projetos</span><span lang="en">median of the projects</span></p></div>
 </div></div></section>
 
 <section class="steel" id="cases"><div class="in">
 <h2><span lang="pt">Exemplos de projetos</span><span lang="en">Project examples</span></h2>
-<p class="lead"><span lang="pt">Os ganhos de eficiência abaixo são medidos ou estimados.</span><span lang="en">The efficiency gains below are measured or estimated.</span></p>
+
 <ul class="cases" id="cs"></ul>
 </div></section>
 
@@ -210,6 +218,10 @@ nav{order:3;width:100%;justify-content:space-between;gap:4px}.top a{font-size:cl
 <button id="prox" aria-label="Próxima foto / Next photo"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m5 2 6 6-6 6"/></svg></button></div>
 <div class="pontos" id="pontos"></div>
 </div>
+</div>
+<div class="in videos">
+<figure><div class="tela"><iframe src="https://drive.google.com/file/d/1t2I7Sj0yX9BNAOwYaOjB5kw7zkOdtF3T/preview" title="Vídeo: compilação de dados e divulgação sobre Covid" loading="lazy" allow="autoplay; fullscreen" allowfullscreen></iframe></div><figcaption><span lang="pt">Compilação de dados e divulgação sobre Covid</span><span lang="en">COVID-19 data and media coverage</span> · <a href="https://drive.google.com/file/d/1t2I7Sj0yX9BNAOwYaOjB5kw7zkOdtF3T/view"><span lang="pt">abrir no Google Drive</span><span lang="en">open in Google Drive</span></a></figcaption></figure>
+<figure><div class="tela"><iframe src="https://drive.google.com/file/d/1M_X9Zh5xaH7_6HDUIXd0La30_2UkhrL2/preview" title="Vídeo: fluxo do processo de manutenção dos respiradores" loading="lazy" allow="autoplay; fullscreen" allowfullscreen></iframe></div><figcaption><span lang="pt">Fluxo do processo de manutenção dos respiradores</span><span lang="en">Ventilator repair process flow</span> · <a href="https://drive.google.com/file/d/1M_X9Zh5xaH7_6HDUIXd0La30_2UkhrL2/view"><span lang="pt">abrir no Google Drive</span><span lang="en">open in Google Drive</span></a></figcaption></figure>
 </div></section>
 
 <section id="education"><div class="in two">
@@ -230,17 +242,17 @@ nav{order:3;width:100%;justify-content:space-between;gap:4px}.top a{font-size:cl
 const $=i=>document.getElementById(i), root=document.documentElement;
 const t=(p,e)=>`<span lang="pt">${p}</span><span lang="en">${e}</span>`;
 
-// Ganhos por projeto (%), arredondados, sem nome de cliente. Os cinco primeiros grupos são os 14 projetos Lean.
-const lean=n=>t(n+(n>1?' projetos Lean':' projeto Lean'),n+(n>1?' Lean projects':' Lean project'));
+// Ganho de eficiência por projeto (%), arredondado, sem nome de cliente. São 35 dos 36 projetos: um não tem ganho registrado.
+// Inclui simulações e diagnósticos; por isso o texto não diz que os ganhos foram medidos.
 const gains=[
-[t('Máquinas e equipamentos','Machinery'),[93,25,106,21,25]],
-[t('Têxtil e confecção','Textiles and apparel'),[31,54,22,30,61]],
-[t('Automotivo','Automotive'),[44,23]],
-[t('Alimentos','Food'),[92]],
-[t('Construção civil','Construction products'),[23]],
-[t('Autopeças','Auto parts'),[37,18,27,21],t('4 projetos Rota 2030','4 Rota 2030 projects')]];
+[t('Têxtil e confecção','Textiles and apparel'),[31,54,16,23,40,35,22,30,61,16,39]],
+[t('Automotivo','Automotive'),[37,44,23,14,24,18,11,27,21]],
+[t('Máquinas e equipamentos','Machinery'),[93,39,25,106,21,25]],
+[t('Alimentos','Food'),[30,92,44]],
+[t('Móveis e madeira','Furniture and wood'),[37,33]],
+[t('Construção, náutico, porto e ensino','Construction, boats, port and education'),[23,96,10,20]]];
 const x=v=>v/110*100;
-$('chart').innerHTML=gains.map(([n,g,o])=>`<div class="row"><div>${n}<small>${o||lean(g.length)}</small></div><div class="dots">${g.map(v=>`<i style="left:${x(v)}%"></i>`).join('')}${o?'':`<b style="left:${x(31)}%"></b>`}</div></div>`).join('')
+$('chart').innerHTML=gains.map(([n,g])=>`<div class="row"><div>${n}<small>${t(g.length+' projetos',g.length+' projects')}</small></div><div class="dots">${g.map(v=>`<i style="left:${x(v)}%"></i>`).join('')}<b style="left:${x(30)}%"></b></div></div>`).join('')
 +`<div class="row axis"><div></div><div class="dots">${[0,25,50,75,100].map(v=>`<span style="left:${x(v)}%">${v}%</span>`).join('')}</div></div>`;
 
 const cases=[
